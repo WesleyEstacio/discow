@@ -8,10 +8,10 @@ export const WAITLIST_INTERESTS = [
 export type WaitlistInterest = (typeof WAITLIST_INTERESTS)[number]
 
 export const WAITLIST_INTEREST_LABELS: Record<WaitlistInterest, string> = {
-  "listening-stats": "Estatísticas do que eu ouço",
-  "monthly-wrapped": "Um Wrapped todo mês",
-  "album-diary": "Diário e reviews de álbuns",
-  "album-discovery": "Descobrir álbuns novos",
+  "listening-stats": "Minhas estatísticas",
+  "monthly-wrapped": "Wrapped mensal",
+  "album-diary": "Diário de álbuns",
+  "album-discovery": "Descobrir álbuns",
 }
 
 export const LASTFM_USAGE_ANSWERS = ["uses-lastfm", "does-not-use", "does-not-know"] as const
@@ -19,7 +19,7 @@ export const LASTFM_USAGE_ANSWERS = ["uses-lastfm", "does-not-use", "does-not-kn
 export type LastfmUsageAnswer = (typeof LASTFM_USAGE_ANSWERS)[number]
 
 export const LASTFM_USAGE_LABELS: Record<LastfmUsageAnswer, string> = {
-  "uses-lastfm": "Sim, uso",
+  "uses-lastfm": "Uso",
   "does-not-use": "Não uso",
-  "does-not-know": "Não sei o que é",
+  "does-not-know": "O que é?",
 }

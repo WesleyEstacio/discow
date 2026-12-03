@@ -52,7 +52,7 @@ export default function HomePage() {
         <LandingHeader />
       </div>
 
-      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 py-10 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-16">
+      <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 py-10 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16">
         <section className="flex min-w-0 flex-col items-center gap-8 text-center lg:items-start lg:text-left">
           <div className="flex flex-col items-center gap-4 lg:items-start">
             <Badge variant="outline">Em breve</Badge>
