@@ -30,12 +30,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   }),
   providers: [Google],
   pages: {
-    signIn: "/library",
+    signIn: "/login",
+    error: "/login",
   },
   session: {
     strategy: "database",
   },
   callbacks: {
+    // The app is closed to the public: only existing admin accounts can sign
+    // in. A brand-new Google account has no role yet, so it's turned away
+    // here before the adapter ever creates a user row for it.
+    signIn({ user }) {
+      return readRole(user) === "admin"
+    },
     session({ session, user }) {
       session.user.id = user.id
       session.user.username = readUsername(user)

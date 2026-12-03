@@ -6,8 +6,16 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      // JSON endpoints, not content - nothing useful for a crawler to index.
-      disallow: ["/api/", "/studio"],
+      // The app is admin-only for now, so only the landing page is crawlable.
+      disallow: [
+        "/api/",
+        "/login",
+        "/studio",
+        "/library",
+        "/album/",
+        "/discowver",
+        "/profile",
+      ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   }

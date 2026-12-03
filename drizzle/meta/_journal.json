@@ -176,6 +176,13 @@
       "when": 1796237296407,
       "tag": "0024_add_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796237303806,
+      "tag": "0025_sign_out_non_admins",
+      "breakpoints": true
     }
   ]
 }
