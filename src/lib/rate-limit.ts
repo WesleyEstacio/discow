@@ -1,3 +1,4 @@
+import { headers } from "next/headers"
 import { NextResponse } from "next/server"
 
 type RateLimitBucket = {
@@ -30,10 +31,10 @@ function pruneExpiredBuckets(now: number) {
   }
 }
 
-function getClientIp(request: Request): string {
-  const forwardedFor = request.headers.get("x-forwarded-for")
+function getClientIp(requestHeaders: Headers): string {
+  const forwardedFor = requestHeaders.get("x-forwarded-for")
   if (forwardedFor) return forwardedFor.split(",")[0]!.trim()
-  return request.headers.get("x-real-ip") ?? "unknown"
+  return requestHeaders.get("x-real-ip") ?? "unknown"
 }
 
 /**
@@ -43,12 +44,27 @@ function getClientIp(request: Request): string {
  */
 export function checkRateLimit(
   request: Request,
+  options: RateLimitOptions
+): RateLimitResult {
+  return consumeRateLimit(getClientIp(request.headers), options)
+}
+
+// Server Actions get no Request object, so the client IP comes from the
+// incoming headers instead.
+export async function checkServerActionRateLimit(
+  options: RateLimitOptions
+): Promise<RateLimitResult> {
+  return consumeRateLimit(getClientIp(await headers()), options)
+}
+
+function consumeRateLimit(
+  clientIp: string,
   { key, limit, windowMs = DEFAULT_WINDOW_MS }: RateLimitOptions
 ): RateLimitResult {
   const now = Date.now()
   pruneExpiredBuckets(now)
 
-  const bucketKey = `${key}:${getClientIp(request)}`
+  const bucketKey = `${key}:${clientIp}`
   const bucket = buckets.get(bucketKey)
 
   if (!bucket || now >= bucket.resetAt) {

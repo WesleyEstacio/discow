@@ -3,6 +3,7 @@ import type { PostLanguage, PostStatus } from "@/lib/studio/post-status"
 import type { TemplateTag } from "@/lib/studio/template-tags"
 import type { StoredStudioSlide, StoredStudioSlideStyle } from "@/lib/studio/slides"
 import type { UserRole } from "@/lib/user-role"
+import type { LastfmUsageAnswer, WaitlistInterest } from "@/lib/waitlist/waitlist-options"
 import {
   customType,
   boolean,
@@ -417,4 +418,17 @@ export const studioTemplatePreferences = pgTable("studio_template_preference", {
   listPosition: integer("list_position").notNull().default(0),
   tag: text("tag").$type<TemplateTag>(),
   updatedAt: timestamp("updated_at", { mode: "date" }).notNull().defaultNow(),
+})
+
+// People who asked to be told when the app opens to the public. The survey
+// answers help decide what to build first (see the landing page).
+export const waitlistEntries = pgTable("waitlist_entry", {
+  id: text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID()),
+  email: text("email").notNull().unique(),
+  interests: text("interests").array().$type<WaitlistInterest[]>().notNull().default([]),
+  lastfmUsage: text("lastfm_usage").$type<LastfmUsageAnswer>(),
+  emailConsentAt: timestamp("email_consent_at", { mode: "date" }).notNull(),
+  createdAt: timestamp("created_at", { mode: "date" }).notNull().defaultNow(),
 })
