@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   // tracer can't see which one; ship all of them with the Studio routes.
   outputFileTracingIncludes: {
     "/api/studio/posts/**": ["./src/assets/fonts/**/*"],
+    "/api/share/**": ["./src/assets/fonts/*.ttf"],
   },
   async redirects() {
     return [

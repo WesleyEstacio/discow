@@ -1,17 +1,29 @@
 "use client"
 
 import { useActionState } from "react"
-import { CheckCircle2Icon } from "lucide-react"
+import {
+  ArrowRightIcon,
+  ChartColumnIcon,
+  CheckCircle2Icon,
+  CompassIcon,
+  NotebookPenIcon,
+  SparklesIcon,
+  type LucideIcon,
+} from "lucide-react"
 import { FormSubmitButton } from "@/components/studio/form-submit-button"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Field,
+  FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
+  FieldSeparator,
   FieldSet,
+  FieldTitle,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -21,6 +33,7 @@ import {
   LASTFM_USAGE_LABELS,
   WAITLIST_INTERESTS,
   WAITLIST_INTEREST_LABELS,
+  type WaitlistInterest,
 } from "@/lib/waitlist/waitlist-options"
 
 const INITIAL_WAITLIST_FORM_STATE: WaitlistFormState = {
@@ -28,6 +41,13 @@ const INITIAL_WAITLIST_FORM_STATE: WaitlistFormState = {
   errors: {},
   message: null,
   submittedEmail: "",
+}
+
+const WAITLIST_INTEREST_ICONS: Record<WaitlistInterest, LucideIcon> = {
+  "listening-stats": ChartColumnIcon,
+  "monthly-wrapped": SparklesIcon,
+  "album-diary": NotebookPenIcon,
+  "album-discovery": CompassIcon,
 }
 
 function toFieldErrors(messages: string[] | undefined) {
@@ -39,93 +59,118 @@ export function WaitlistForm() {
 
   if (formState.status === "joined") {
     return (
-      <div
-        role="status"
-        className="flex flex-col items-center gap-3 rounded-xl border bg-card p-6 text-center text-card-foreground"
-      >
-        <CheckCircle2Icon className="size-8 text-primary" aria-hidden />
-        <p className="text-lg font-semibold">Você está na lista!</p>
-        <p className="text-sm text-muted-foreground">
-          Assim que abrirmos, você recebe um e-mail. Enquanto isso, acompanhe as novidades no Instagram.
-        </p>
-      </div>
+      <Card className="[--card-spacing:--spacing(6)]">
+        <CardHeader className="justify-items-center text-center">
+          <CheckCircle2Icon className="mb-2 size-10 text-primary" aria-hidden />
+          <CardTitle className="text-lg">Você está na lista!</CardTitle>
+          <CardDescription>
+            Assim que abrirmos, você recebe um e-mail. Enquanto isso, acompanhe as novidades no Instagram.
+          </CardDescription>
+        </CardHeader>
+      </Card>
     )
   }
 
   return (
-    <form action={formAction} noValidate className="flex flex-col gap-6 rounded-xl border bg-card p-6 text-card-foreground">
-      <FieldGroup>
-        <Field data-invalid={Boolean(formState.errors.email)}>
-          <FieldLabel htmlFor="waitlist-email">Seu e-mail</FieldLabel>
-          <Input
-            key={formState.submittedEmail}
-            id="waitlist-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="voce@email.com"
-            defaultValue={formState.submittedEmail}
-            required
-            aria-invalid={Boolean(formState.errors.email)}
-          />
-          <FieldError errors={toFieldErrors(formState.errors.email)} />
-        </Field>
+    <Card className="[--card-spacing:--spacing(6)]">
+      <CardHeader>
+        <CardTitle className="text-lg">Entre na lista de espera</CardTitle>
+        <CardDescription>Seja dos primeiros a testar a Discows quando ela abrir.</CardDescription>
+      </CardHeader>
 
-        <FieldSet>
-          <FieldLegend variant="label">O que mais te interessa?</FieldLegend>
-          <FieldDescription>Opcional. Ajuda a decidir o que construir primeiro.</FieldDescription>
-          <FieldGroup className="gap-3">
-            {WAITLIST_INTERESTS.map((interest) => (
-              <Field key={interest} orientation="horizontal">
-                <Checkbox id={`waitlist-interest-${interest}`} name="interests" value={interest} />
-                <FieldLabel htmlFor={`waitlist-interest-${interest}`} className="font-normal">
-                  {WAITLIST_INTEREST_LABELS[interest]}
-                </FieldLabel>
-              </Field>
-            ))}
+      <form action={formAction} noValidate className="contents">
+        <CardContent>
+          <FieldGroup>
+            <Field data-invalid={Boolean(formState.errors.email)}>
+              <FieldLabel htmlFor="waitlist-email">E-mail</FieldLabel>
+              <Input
+                key={formState.submittedEmail}
+                id="waitlist-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="voce@email.com"
+                defaultValue={formState.submittedEmail}
+                required
+                aria-invalid={Boolean(formState.errors.email)}
+                className="h-10"
+              />
+              <FieldError errors={toFieldErrors(formState.errors.email)} />
+            </Field>
+
+            <FieldSeparator className="*:data-[slot=field-separator-content]:bg-card">Opcional</FieldSeparator>
+
+            <FieldSet>
+              <FieldLegend variant="label">O que mais te interessa?</FieldLegend>
+              <FieldDescription>Marque quantas quiser. Ajuda a decidir o que construir primeiro.</FieldDescription>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {WAITLIST_INTERESTS.map((interest) => {
+                  const InterestIcon = WAITLIST_INTEREST_ICONS[interest]
+                  const checkboxId = `waitlist-interest-${interest}`
+
+                  return (
+                    <FieldLabel key={interest} htmlFor={checkboxId}>
+                      <Field orientation="horizontal">
+                        <Checkbox id={checkboxId} name="interests" value={interest} aria-labelledby={`${checkboxId}-title`} />
+                        <FieldTitle id={`${checkboxId}-title`}>
+                          <InterestIcon className="size-4 text-muted-foreground" aria-hidden />
+                          {WAITLIST_INTEREST_LABELS[interest]}
+                        </FieldTitle>
+                      </Field>
+                    </FieldLabel>
+                  )
+                })}
+              </div>
+            </FieldSet>
+
+            <FieldSet>
+              <FieldLegend id="waitlist-lastfm-legend" variant="label">Você usa o Last.fm?</FieldLegend>
+              <RadioGroup name="lastfmUsage" aria-labelledby="waitlist-lastfm-legend" className="grid-cols-1 gap-2 sm:grid-cols-3">
+                {LASTFM_USAGE_ANSWERS.map((answer) => {
+                  const radioId = `waitlist-lastfm-${answer}`
+
+                  return (
+                    <FieldLabel key={answer} htmlFor={radioId}>
+                      <Field orientation="horizontal">
+                        <RadioGroupItem id={radioId} value={answer} aria-labelledby={`${radioId}-title`} />
+                        <FieldTitle id={`${radioId}-title`}>{LASTFM_USAGE_LABELS[answer]}</FieldTitle>
+                      </Field>
+                    </FieldLabel>
+                  )
+                })}
+              </RadioGroup>
+            </FieldSet>
           </FieldGroup>
-        </FieldSet>
+        </CardContent>
 
-        <FieldSet>
-          <FieldLegend variant="label">Você usa o Last.fm?</FieldLegend>
-          <RadioGroup name="lastfmUsage" className="gap-3">
-            {LASTFM_USAGE_ANSWERS.map((answer) => (
-              <Field key={answer} orientation="horizontal">
-                <RadioGroupItem id={`waitlist-lastfm-${answer}`} value={answer} />
-                <FieldLabel htmlFor={`waitlist-lastfm-${answer}`} className="font-normal">
-                  {LASTFM_USAGE_LABELS[answer]}
-                </FieldLabel>
-              </Field>
-            ))}
-          </RadioGroup>
-        </FieldSet>
+        <CardFooter className="flex-col items-stretch gap-4">
+          <Field orientation="horizontal" data-invalid={Boolean(formState.errors.emailConsent)}>
+            <Checkbox
+              id="waitlist-email-consent"
+              name="emailConsent"
+              required
+              aria-invalid={Boolean(formState.errors.emailConsent)}
+            />
+            <FieldContent>
+              <FieldLabel htmlFor="waitlist-email-consent" className="font-normal text-muted-foreground">
+                Quero receber um e-mail quando a Discows abrir. Dá para sair da lista a qualquer momento.
+              </FieldLabel>
+              <FieldError errors={toFieldErrors(formState.errors.emailConsent)} />
+            </FieldContent>
+          </Field>
 
-        <Field orientation="horizontal" data-invalid={Boolean(formState.errors.emailConsent)}>
-          <Checkbox
-            id="waitlist-email-consent"
-            name="emailConsent"
-            required
-            aria-invalid={Boolean(formState.errors.emailConsent)}
-          />
-          <div className="flex flex-col gap-1">
-            <FieldLabel htmlFor="waitlist-email-consent" className="font-normal">
-              Quero receber um e-mail da Discows quando o app abrir. Dá para sair da lista a qualquer momento.
-            </FieldLabel>
-            <FieldError errors={toFieldErrors(formState.errors.emailConsent)} />
-          </div>
-        </Field>
-      </FieldGroup>
+          <FormSubmitButton pendingLabel="Entrando na lista…" size="lg" className="h-10 w-full">
+            Entrar na lista de espera
+            <ArrowRightIcon data-icon="inline-end" />
+          </FormSubmitButton>
 
-      <div className="flex flex-col gap-3">
-        <FormSubmitButton pendingLabel="Entrando na lista…" className="h-auto py-3 uppercase">
-          Entrar na lista de espera
-        </FormSubmitButton>
-        {formState.message ? (
-          <p role="alert" className="text-sm text-destructive">
-            {formState.message}
-          </p>
-        ) : null}
-      </div>
-    </form>
+          {formState.message ? (
+            <p role="alert" className="text-sm text-destructive">
+              {formState.message}
+            </p>
+          ) : null}
+        </CardFooter>
+      </form>
+    </Card>
   )
 }
