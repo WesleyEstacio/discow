@@ -17,39 +17,18 @@ import {
   buildReviewShareImageUrl,
   type ReviewShareFormat,
 } from "@/lib/share-image/review-share-formats"
+import {
+  downloadFile,
+  isShareCancelledByUser,
+  isTouchDeviceWithShareSheet,
+  toFileNameSlug,
+} from "@/lib/share-image/share-image-file"
 
 type ShareReviewButtonProps = {
   username: string
   spotifyId: string
   albumName: string
   reviewVersion: string
-}
-
-function toFileNameSlug(text: string): string {
-  return text
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 50)
-}
-
-function isTouchDeviceWithShareSheet(shareData: ShareData): boolean {
-  return (
-    typeof navigator.canShare === "function" &&
-    navigator.canShare(shareData) &&
-    window.matchMedia("(pointer: coarse)").matches
-  )
-}
-
-function downloadFile(file: File) {
-  const objectUrl = URL.createObjectURL(file)
-  const downloadLink = document.createElement("a")
-  downloadLink.href = objectUrl
-  downloadLink.download = file.name
-  downloadLink.click()
-  URL.revokeObjectURL(objectUrl)
 }
 
 export function ShareReviewButton({
@@ -104,7 +83,7 @@ export function ShareReviewButton({
         type: "success",
       })
     } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return
+      if (isShareCancelledByUser(error)) return
 
       toast.add({
         title: "Could not create the image",
