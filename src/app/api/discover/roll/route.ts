@@ -3,6 +3,7 @@ import { auth } from "@/auth"
 import type { DiscoverFilters } from "@/lib/discover"
 import { appendAccountDiscoverHistoryEntry, rollDiscoverAlbum } from "@/lib/discover-server"
 import { checkRateLimit, rateLimitExceededResponse } from "@/lib/rate-limit"
+import { getStudioAdmin } from "@/lib/studio/admin"
 
 type RollRequestBody = {
   filters?: Partial<DiscoverFilters>
@@ -34,6 +35,9 @@ function parseExcludeIds(raw: unknown): string[] {
 export async function POST(request: Request) {
   const rateLimit = checkRateLimit(request, { key: "discover:roll", limit: 30 })
   if (!rateLimit.success) return rateLimitExceededResponse(rateLimit.resetAt)
+
+  const admin = await getStudioAdmin()
+  if (!admin) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
   let body: RollRequestBody
   try {

@@ -1,24 +1,37 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/auth"
 
-// Exact-match only: "/profile" (the signed-in user's own profile) requires
-// auth, but "/profile/[username]" is a public profile page anyone can view.
-const PROTECTED_ROUTES = ["/profile"]
+// While the app is closed to the public, only the landing page (with the
+// waitlist) and the team login stay open. Everything else - the app pages,
+// the Studio and the app APIs - is admin-only. New routes are private by
+// default, so nothing leaks just because someone forgot to protect it.
+const PUBLIC_PATHS = new Set(["/", "/login", "/opengraph-image"])
+const PUBLIC_PATH_PREFIXES = ["/api/auth/"]
 
-function isProtectedPath(pathname: string): boolean {
-  return PROTECTED_ROUTES.includes(pathname)
+function isPublicPath(pathname: string): boolean {
+  return (
+    PUBLIC_PATHS.has(pathname) ||
+    PUBLIC_PATH_PREFIXES.some((prefix) => pathname.startsWith(prefix))
+  )
 }
 
 export const proxy = auth((request) => {
   const { pathname } = request.nextUrl
 
-  if (isProtectedPath(pathname) && !request.auth) {
-    const loginUrl = new URL("/library", request.nextUrl.origin)
-    loginUrl.searchParams.set("callbackUrl", pathname)
-    return NextResponse.redirect(loginUrl)
+  if (isPublicPath(pathname)) return
+  if (request.auth?.user?.role === "admin") return
+
+  if (pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "Not found" }, { status: 404 })
   }
+
+  return NextResponse.redirect(new URL("/", request.nextUrl.origin))
 })
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+  matcher: [
+    // Skips Next's own assets and static files from public/ (anything with a
+    // file extension, like /logo.png or the landing album covers).
+    "/((?!_next/static|_next/image|.*\\.[a-zA-Z0-9]+$).*)",
+  ],
 }

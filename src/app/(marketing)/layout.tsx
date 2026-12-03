@@ -6,10 +6,9 @@ import "../globals.css"
 
 // This is its own root layout (see the "Root Layout" section of
 // https://nextjs.org/docs/app/api-reference/file-conventions/layout),
-// separate from app/(dashboard)/layout.tsx. The landing page is the only
-// route in this group, so it never bundles the auth/session code, the
-// dashboard header, or the toast system that the dashboard needs -
-// it only loads its own files, which keeps it fast and lets it stay static.
+// separate from app/(dashboard)/layout.tsx. This group holds the public
+// pages - the landing page with the waitlist and the team login - so they
+// never bundle the dashboard header or the toast system the app needs.
 const geistSans = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
@@ -29,7 +28,7 @@ export default function MarketingLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >

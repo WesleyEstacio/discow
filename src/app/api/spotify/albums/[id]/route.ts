@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { getAlbum } from "@/lib/spotify"
 import { checkRateLimit, rateLimitExceededResponse } from "@/lib/rate-limit"
+import { getStudioAdmin } from "@/lib/studio/admin"
 
 type RouteContext = {
   params: Promise<{ id: string }>
@@ -9,6 +10,9 @@ type RouteContext = {
 export async function GET(request: Request, context: RouteContext) {
   const rateLimit = checkRateLimit(request, { key: "spotify:album", limit: 60 })
   if (!rateLimit.success) return rateLimitExceededResponse(rateLimit.resetAt)
+
+  const admin = await getStudioAdmin()
+  if (!admin) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
   const { id } = await context.params
 

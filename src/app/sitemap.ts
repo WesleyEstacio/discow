@@ -1,24 +1,15 @@
 import type { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/seo"
 
-// Static, well-known entry points only. Profile and album pages are public
-// but numerous and change with community activity, so they're better
-// discovered by crawlers through internal links than listed here.
+// While the app is closed to the public, the landing page with the waitlist
+// is the only page anyone outside the team can open.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date()
-
   return [
     {
       url: SITE_URL,
-      lastModified,
+      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
-    },
-    {
-      url: `${SITE_URL}/library`,
-      lastModified,
-      changeFrequency: "daily",
-      priority: 0.9,
     },
   ]
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { ImageResponse } from "next/og"
 import { checkRateLimit, rateLimitExceededResponse } from "@/lib/rate-limit"
+import { getStudioAdmin } from "@/lib/studio/admin"
 import { getShareableReview } from "@/lib/reviews"
 import { ReviewShareCard } from "@/lib/share-image/review-share-card"
 import {
@@ -21,6 +22,9 @@ const UNVERSIONED_IMAGE_CACHE_CONTROL = "public, max-age=300"
 export async function GET(request: Request, context: RouteContext) {
   const rateLimit = checkRateLimit(request, { key: "share:review-image", limit: 20 })
   if (!rateLimit.success) return rateLimitExceededResponse(rateLimit.resetAt)
+
+  const admin = await getStudioAdmin()
+  if (!admin) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
   const { username, spotifyId } = await context.params
   const decodedUsername = decodeURIComponent(username)
