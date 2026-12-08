@@ -39,6 +39,8 @@ import {
   BACKGROUND_STYLES,
   BRAND_MARK_STYLE_LABELS,
   BRAND_MARK_STYLES,
+  brandMarkFollowsLogoColor,
+  isGraphicBrandMark,
   CASSETTE_LABEL_TITLE_ALIGNMENT_LABELS,
   CASSETTE_LABEL_TITLE_ALIGNMENTS,
   BLURRED_COVERS_SOURCE_LABELS,
@@ -783,7 +785,7 @@ export function SlideInspector({
               value={slide.brandMarkStyle}
               onChange={(brandMarkStyle) => onChange({ brandMarkStyle })}
             />
-            {slide.brandMarkStyle === "logo" ? (
+            {isGraphicBrandMark(slide.brandMarkStyle) ? (
               <>
                 <OptionToggleField
                   label="Posição do logo"
@@ -812,18 +814,26 @@ export function SlideInspector({
                   value={slide.logoSize}
                   onChange={(logoSize) => onChange({ logoSize })}
                 />
-                <OptionToggleField
-                  label="Cor do logo"
-                  options={LOGO_COLORS}
-                  optionLabels={LOGO_COLOR_LABELS}
-                  value={slide.logoColor}
-                  onChange={(logoColor) => onChange({ logoColor })}
-                />
-                <FieldDescription>
-                  {slide.logoColor === "auto"
-                    ? "Preto em fundo claro e branco em fundo escuro, sempre com o rosa da marca. Não muda com a cor de destaque."
-                    : "Versão oficial da marca: não muda com as cores do slide."}
-                </FieldDescription>
+                {brandMarkFollowsLogoColor(slide.brandMarkStyle) ? (
+                  <>
+                    <OptionToggleField
+                      label="Cor do logo"
+                      options={LOGO_COLORS}
+                      optionLabels={LOGO_COLOR_LABELS}
+                      value={slide.logoColor}
+                      onChange={(logoColor) => onChange({ logoColor })}
+                    />
+                    <FieldDescription>
+                      {slide.logoColor === "auto"
+                        ? "Preto em fundo claro e branco em fundo escuro. Não muda com a cor de destaque."
+                        : "Versão oficial da marca: não muda com as cores do slide."}
+                    </FieldDescription>
+                  </>
+                ) : (
+                  <FieldDescription>
+                    Selo oficial do Instagram (creme, vaca preta e fone laranja): não muda com as cores do slide.
+                  </FieldDescription>
+                )}
               </>
             ) : null}
           </div>
