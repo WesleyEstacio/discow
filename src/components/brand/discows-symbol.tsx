@@ -1,31 +1,100 @@
-type BrandShape = {
-  role: "ink" | "accent"
-  fillRule: "nonzero" | "evenodd"
-  d: string
+import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
+
+const COW_VIEWBOX = { x: 40, y: 26, width: 120, height: 126 }
+const COW_MASK_ID = "discows-cow-mask"
+const COW_HEADPHONES_MASK_ID = "discows-cow-headphones-mask"
+
+const LEFT_HORN = "M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z"
+const RIGHT_HORN = "M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z"
+const HEADPHONES_BAND = "M54 102 A46 46 0 0 1 146 102"
+
+const VISIBLE = "#fff"
+const CUT_OUT = "#000"
+
+// Plain functions returning SVG elements (not components): next/og (Satori)
+// only understands native SVG elements inside an <svg>.
+function headphoneCups(keyPrefix: string) {
+  return [
+    <rect key={`${keyPrefix}-left-cup`} x={45} y={88} width={20} height={38} rx={10} fill={VISIBLE} stroke={CUT_OUT} strokeWidth={4} />,
+    <rect key={`${keyPrefix}-right-cup`} x={135} y={88} width={20} height={38} rx={10} fill={VISIBLE} stroke={CUT_OUT} strokeWidth={4} />,
+  ]
 }
 
-const SYMBOL_SHAPES: BrandShape[] = [
-  { role: "ink", fillRule: "evenodd", d: "M224.00 128.00A96 96 0 1 1 32.00 128.00A96 96 0 1 1 224.00 128.00ZM137.00 128.00A9 9 0 1 0 119.00 128.00A9 9 0 1 0 137.00 128.00Z" },
-  { role: "accent", fillRule: "evenodd", d: "M176.93 119.37C178.50 135.71 169.16 137.94 156.28 152.96C143.41 167.98 140.53 179.92 125.43 179.46C110.33 178.99 106.75 167.20 95.88 151.09C85.01 134.99 77.49 129.29 81.95 115.04C86.40 100.79 96.69 100.95 113.71 94.09C130.72 87.23 134.19 81.28 150.00 87.60C165.80 93.92 175.35 103.03 176.93 119.37ZM137.00 128.00A9 9 0 1 0 119.00 128.00A9 9 0 1 0 137.00 128.00Z" },
-]
-
-type DiscowsSymbolProps = {
-  size: number
-  discColor: string
-  labelColor: string
-}
-
-export function DiscowsSymbol({ size, discColor, labelColor }: DiscowsSymbolProps) {
+function cowMaskDefinitions() {
   return (
-    <svg width={size} height={size} viewBox="0 0 256 256" role="img" aria-label="Discows">
-      {SYMBOL_SHAPES.map((shape) => (
-        <path
-          key={shape.role}
-          d={shape.d}
-          fillRule={shape.fillRule}
-          fill={shape.role === "ink" ? discColor : labelColor}
-        />
-      ))}
+    <defs key="masks">
+      <mask id={COW_MASK_ID} maskUnits="userSpaceOnUse" x={0} y={0} width={200} height={200}>
+        <rect x={68} y={60} width={64} height={62} rx={26} fill={VISIBLE} />
+        <path d={LEFT_HORN} fill={VISIBLE} stroke={CUT_OUT} strokeWidth={5} strokeLinejoin="round" />
+        <path d={RIGHT_HORN} fill={VISIBLE} stroke={CUT_OUT} strokeWidth={5} strokeLinejoin="round" />
+        <path d={LEFT_HORN} fill={VISIBLE} />
+        <path d={RIGHT_HORN} fill={VISIBLE} />
+        <path d={HEADPHONES_BAND} fill="none" stroke={CUT_OUT} strokeWidth={15} />
+        <path d={HEADPHONES_BAND} fill="none" stroke={VISIBLE} strokeWidth={8} strokeLinecap="round" />
+        {headphoneCups("cow")}
+        <rect x={58} y={108} width={84} height={40} rx={20} fill={VISIBLE} stroke={CUT_OUT} strokeWidth={5} />
+        <ellipse cx={82} cy={128} rx={6} ry={9} transform="rotate(-22 82 128)" fill={CUT_OUT} />
+        <ellipse cx={118} cy={128} rx={6} ry={9} transform="rotate(22 118 128)" fill={CUT_OUT} />
+      </mask>
+      <mask id={COW_HEADPHONES_MASK_ID} maskUnits="userSpaceOnUse" x={0} y={0} width={200} height={200}>
+        <path d={HEADPHONES_BAND} fill="none" stroke={VISIBLE} strokeWidth={8} strokeLinecap="round" />
+        {headphoneCups("headphones")}
+        <rect x={58} y={108} width={84} height={40} rx={20} fill={CUT_OUT} stroke={CUT_OUT} strokeWidth={5} />
+      </mask>
+    </defs>
+  )
+}
+
+type CowColors = {
+  inkColor: string
+  headphonesColor?: string
+}
+
+function cowLayers({ inkColor, headphonesColor }: CowColors) {
+  const layers = [
+    cowMaskDefinitions(),
+    <rect key="cow" width={200} height={200} fill={inkColor} mask={`url(#${COW_MASK_ID})`} />,
+  ]
+  if (headphonesColor) {
+    layers.push(
+      <rect key="headphones" width={200} height={200} fill={headphonesColor} mask={`url(#${COW_HEADPHONES_MASK_ID})`} />
+    )
+  }
+  return layers
+}
+
+type DiscowsSymbolProps = CowColors & {
+  height: number
+}
+
+export function DiscowsSymbol({ height, inkColor, headphonesColor }: DiscowsSymbolProps) {
+  const width = Math.round((height * COW_VIEWBOX.width) / COW_VIEWBOX.height)
+  const viewBox = `${COW_VIEWBOX.x} ${COW_VIEWBOX.y} ${COW_VIEWBOX.width} ${COW_VIEWBOX.height}`
+
+  return (
+    <svg width={width} height={height} viewBox={viewBox} role="img" aria-label="Discows">
+      {cowLayers({ inkColor, headphonesColor })}
+    </svg>
+  )
+}
+
+type DiscowsAppIconProps = {
+  size: number
+  isDecorative?: boolean
+  className?: string
+}
+
+export function DiscowsAppIcon({ size, isDecorative = false, className }: DiscowsAppIconProps) {
+  const accessibilityProps = isDecorative
+    ? { "aria-hidden": true }
+    : { role: "img", "aria-label": "Discows" }
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" className={className} {...accessibilityProps}>
+      <rect width={200} height={200} rx={46} fill={DISCOWS_BRAND_COLORS.orange} />
+      <g transform="translate(100 102) scale(1.22) translate(-100 -89)">
+        {cowLayers({ inkColor: DISCOWS_BRAND_COLORS.ink })}
+      </g>
     </svg>
   )
 }
