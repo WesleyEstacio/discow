@@ -5,7 +5,7 @@ import { auth } from "@/auth"
 // waitlist) and the team login stay open. Everything else - the app pages,
 // the Studio and the app APIs - is admin-only. New routes are private by
 // default, so nothing leaks just because someone forgot to protect it.
-const PUBLIC_PATHS = new Set(["/", "/login", "/opengraph-image", "/api/share/nine-albums"])
+const PUBLIC_PATHS = new Set(["/", "/login", "/opengraph-image"])
 const PUBLIC_PATH_PREFIXES = ["/api/auth/"]
 
 function isPublicPath(pathname: string): boolean {
@@ -31,7 +31,7 @@ export const proxy = auth((request) => {
 export const config = {
   matcher: [
     // Skips Next's own assets and static files from public/ (anything with a
-    // file extension, like /logo.png or the landing album covers).
+    // file extension, like /icon.png or the landing album covers).
     "/((?!_next/static|_next/image|.*\\.[a-zA-Z0-9]+$).*)",
   ],
 }
