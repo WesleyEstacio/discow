@@ -1,6 +1,6 @@
 # Discows: guia da marca (Vaca de fone)
 
-Aprovada em 08/12/2026. Substitui a marca anterior (o "o" de disco com selo-mancha), que fica em `brand/logo/final/` só como histórico.
+Aprovada em 08/12/2026. Substitui a marca anterior (o "o" de disco com selo-mancha), que pode ser recuperada pelo histórico do git.
 
 ## A ideia
 Uma vaca de fone de ouvido. A vaca vem do nome (disc + **cows**, e os seguidores são o rebanho) e o fone diz que o app é sobre música. O desenho segue a linguagem dos ícones de app atuais: um personagem grande e chapado, em uma cor só, sobre um fundo de cor forte.
