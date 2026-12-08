@@ -55,10 +55,9 @@ export function AppHeader({ userPromise }: AppHeaderProps) {
       <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-4 px-4">
         <Link
           href="/library"
-          className="flex items-center gap-2 rounded-md font-heading text-lg font-semibold tracking-tight outline-none transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="flex items-center rounded-md text-foreground outline-none transition-opacity hover:opacity-90 focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <DiscowsLogo size={24} />
-          Discows
+          <DiscowsLogo iconSize={28} wordmarkHeight={22} />
         </Link>
 
         {/* Nav links and search are grouped as one unit so they move as a

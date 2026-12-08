@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1080" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif"><rect width="1280" height="1080" fill="#0A0A0A"/><svg x="70" y="40" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip0"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip0)"><rect width="200" height="200" fill="#FFB3EE"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#0B0B0B"/>
+  <g stroke="#FFB3EE" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FFB3EE" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FFB3EE"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FFB3EE"/></g><rect width="200" height="110" fill="url(#gl1)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="310" y="110" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip2"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip2)"><rect width="200" height="200" fill="#FFB3EE"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#0B0B0B"/>
+  <g stroke="#FFB3EE" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FFB3EE" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FFB3EE"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FFB3EE"/></g><rect width="200" height="110" fill="url(#gl3)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="310" y="190" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip4"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip4)"><rect width="200" height="200" fill="#FFB3EE"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#0B0B0B"/>
+  <g stroke="#FFB3EE" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FFB3EE" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FFB3EE"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FFB3EE"/></g><rect width="200" height="110" fill="url(#gl5)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="352" y="198" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip6"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip6)"><rect width="200" height="200" fill="#FFB3EE"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#0B0B0B"/>
+  <g stroke="#FFB3EE" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FFB3EE" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FFB3EE"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FFB3EE"/></g><rect width="200" height="110" fill="url(#gl7)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="70" y="296" font-size="19" font-weight="700" fill="#FFF">C1 · Vaca de fone</text><text x="70" y="320" font-size="14" fill="#9A9A9A">Silhueta preta no lilás</text><svg x="480" y="40" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip8"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip8)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M80 90 Q87 83 94 90 M106 90 Q113 83 120 90" fill="none" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFF" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FF2DA6"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FF2DA6"/></g><rect width="200" height="110" fill="url(#gl9)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="720" y="110" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip10"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip10)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M80 90 Q87 83 94 90 M106 90 Q113 83 120 90" fill="none" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFF" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FF2DA6"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FF2DA6"/></g><rect width="200" height="110" fill="url(#gl11)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="720" y="190" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip12"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl13" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip12)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M80 90 Q87 83 94 90 M106 90 Q113 83 120 90" fill="none" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFF" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FF2DA6"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FF2DA6"/></g><rect width="200" height="110" fill="url(#gl13)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="762" y="198" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip14"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl15" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip14)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M80 90 Q87 83 94 90 M106 90 Q113 83 120 90" fill="none" stroke="#0B0B0B" stroke-width="4.5" stroke-linecap="round"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFF" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#FF2DA6"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#FF2DA6"/></g><rect width="200" height="110" fill="url(#gl15)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="480" y="296" font-size="19" font-weight="700" fill="#FFF">C2 · Curtindo o som</text><text x="480" y="320" font-size="14" fill="#9A9A9A">Olhos fechados, no rosa</text><svg x="890" y="40" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip16"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl17" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip16)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><path d="M118 92 C122 86 132 88 132 96 C132 104 122 106 118 100 Z" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl17)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1130" y="110" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip18"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl19" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip18)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><path d="M118 92 C122 86 132 88 132 96 C132 104 122 106 118 100 Z" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl19)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1130" y="190" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip20"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip20)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><path d="M118 92 C122 86 132 88 132 96 C132 104 122 106 118 100 Z" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl21)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1172" y="198" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip22"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl23" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip22)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><path d="M118 92 C122 86 132 88 132 96 C132 104 122 106 118 100 Z" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl23)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="890" y="296" font-size="19" font-weight="700" fill="#FFF">C3 · Malhada de fone</text><text x="890" y="320" font-size="14" fill="#9A9A9A">Vaca holandesa com fone</text><svg x="70" y="400" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip24"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl25" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip24)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><circle cx="84" cy="82" r="6.5" fill="#FF2DA6"/><circle cx="84" cy="82" r="1.8" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl25)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="310" y="470" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip26"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl27" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip26)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><circle cx="84" cy="82" r="6.5" fill="#FF2DA6"/><circle cx="84" cy="82" r="1.8" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl27)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="310" y="550" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip28"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl29" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip28)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><circle cx="84" cy="82" r="6.5" fill="#FF2DA6"/><circle cx="84" cy="82" r="1.8" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl29)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="352" y="558" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip30"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl31" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip30)"><rect width="200" height="200" fill="#FF2DA6"/><g transform="translate(100 102) scale(1.22) translate(-100 -100)">
+  <rect x="68" y="62" width="64" height="60" rx="26" fill="#FFF"/><path d="M70 74 C74 62 92 60 98 70 C102 78 94 84 96 92 C98 100 84 104 76 98 C68 92 66 84 70 74 Z" fill="#0B0B0B"/><circle cx="84" cy="82" r="6.5" fill="#FF2DA6"/><circle cx="84" cy="82" r="1.8" fill="#0B0B0B"/>
+  <g stroke="#FF2DA6" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#FFF"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#FFF"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#FF2DA6" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#FF2DA6" stroke-width="4"/>
+  <rect x="64" y="106" width="72" height="42" rx="21" fill="#FFC6E3" stroke="#FF2DA6" stroke-width="5"/>
+  <ellipse cx="86" cy="127" rx="5.5" ry="8" transform="rotate(-15 86 127)" fill="#0B0B0B"/>
+  <ellipse cx="114" cy="127" rx="5.5" ry="8" transform="rotate(15 114 127)" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl31)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="70" y="656" font-size="19" font-weight="700" fill="#FFF">C4 · Fone de vinil</text><text x="70" y="680" font-size="14" fill="#9A9A9A">A mancha vira um disco</text><svg x="480" y="400" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip32"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl33" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip32)"><rect width="200" height="200" fill="#F6F1EA"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/><rect width="200" height="110" fill="url(#gl33)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="720" y="470" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip34"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl35" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip34)"><rect width="200" height="200" fill="#F6F1EA"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/><rect width="200" height="110" fill="url(#gl35)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="720" y="550" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip36"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl37" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip36)"><rect width="200" height="200" fill="#F6F1EA"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/><rect width="200" height="110" fill="url(#gl37)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="762" y="558" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip38"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl39" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip38)"><rect width="200" height="200" fill="#F6F1EA"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/><rect width="200" height="110" fill="url(#gl39)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="480" y="656" font-size="19" font-weight="700" fill="#FFF">M1 · Mancha de vinil</text><text x="480" y="680" font-size="14" fill="#9A9A9A">Refinada, no creme</text><svg x="890" y="400" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip40"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl41" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip40)"><rect width="200" height="200" fill="#121014"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#F6F1EA"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#121014"/><rect width="200" height="110" fill="url(#gl41)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1130" y="470" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip42"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl43" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip42)"><rect width="200" height="200" fill="#121014"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#F6F1EA"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#121014"/><rect width="200" height="110" fill="url(#gl43)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1130" y="550" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip44"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl45" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip44)"><rect width="200" height="200" fill="#121014"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#F6F1EA"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#121014"/><rect width="200" height="110" fill="url(#gl45)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1172" y="558" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip46"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl47" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip46)"><rect width="200" height="200" fill="#121014"/>
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#F6F1EA"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#121014" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#121014"/><rect width="200" height="110" fill="url(#gl47)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="890" y="656" font-size="19" font-weight="700" fill="#FFF">M2 · Mancha no escuro</text><text x="890" y="680" font-size="14" fill="#9A9A9A">Invertida, para o tema escuro</text><svg x="70" y="760" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip48"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl49" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip48)"><rect width="200" height="200" fill="#FF2DA6"/>
+    <path d="M-10 -10 H60 C62 12 44 24 24 20 C10 18 2 30 -10 34 Z" fill="#FFF"/><path d="M210 160 C190 152 174 166 178 184 L180 210 H210 Z" fill="#FFF"/><path d="M160 -10 C160 8 178 18 196 12 L210 10 V-10 Z" fill="#FFF"/>
+    <g transform="translate(100 102) scale(0.86) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FFF"/><circle cx="100" cy="102" r="5" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl49)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="310" y="830" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip50"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl51" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip50)"><rect width="200" height="200" fill="#FF2DA6"/>
+    <path d="M-10 -10 H60 C62 12 44 24 24 20 C10 18 2 30 -10 34 Z" fill="#FFF"/><path d="M210 160 C190 152 174 166 178 184 L180 210 H210 Z" fill="#FFF"/><path d="M160 -10 C160 8 178 18 196 12 L210 10 V-10 Z" fill="#FFF"/>
+    <g transform="translate(100 102) scale(0.86) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FFF"/><circle cx="100" cy="102" r="5" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl51)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="310" y="910" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip52"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl53" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip52)"><rect width="200" height="200" fill="#FF2DA6"/>
+    <path d="M-10 -10 H60 C62 12 44 24 24 20 C10 18 2 30 -10 34 Z" fill="#FFF"/><path d="M210 160 C190 152 174 166 178 184 L180 210 H210 Z" fill="#FFF"/><path d="M160 -10 C160 8 178 18 196 12 L210 10 V-10 Z" fill="#FFF"/>
+    <g transform="translate(100 102) scale(0.86) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FFF"/><circle cx="100" cy="102" r="5" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl53)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="352" y="918" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip54"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl55" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip54)"><rect width="200" height="200" fill="#FF2DA6"/>
+    <path d="M-10 -10 H60 C62 12 44 24 24 20 C10 18 2 30 -10 34 Z" fill="#FFF"/><path d="M210 160 C190 152 174 166 178 184 L180 210 H210 Z" fill="#FFF"/><path d="M160 -10 C160 8 178 18 196 12 L210 10 V-10 Z" fill="#FFF"/>
+    <g transform="translate(100 102) scale(0.86) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FF2DA6" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FFF"/><circle cx="100" cy="102" r="5" fill="#0B0B0B"/></g><rect width="200" height="110" fill="url(#gl55)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="70" y="1016" font-size="19" font-weight="700" fill="#FFF">M3 · Pasto rosa</text><text x="70" y="1040" font-size="14" fill="#9A9A9A">Manchas saindo pela borda</text><svg x="480" y="760" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip56"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl57" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip56)"><rect width="200" height="200" fill="#FFB3EE"/>
+    <path d="M38 114 A62 62 0 0 1 162 114" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(100 116) scale(0.74) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#FFB3EE"/></g>
+    <rect x="26" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect x="150" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect width="200" height="110" fill="url(#gl57)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="720" y="830" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip58"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl59" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip58)"><rect width="200" height="200" fill="#FFB3EE"/>
+    <path d="M38 114 A62 62 0 0 1 162 114" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(100 116) scale(0.74) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#FFB3EE"/></g>
+    <rect x="26" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect x="150" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect width="200" height="110" fill="url(#gl59)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="720" y="910" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip60"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl61" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip60)"><rect width="200" height="200" fill="#FFB3EE"/>
+    <path d="M38 114 A62 62 0 0 1 162 114" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(100 116) scale(0.74) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#FFB3EE"/></g>
+    <rect x="26" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect x="150" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect width="200" height="110" fill="url(#gl61)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="762" y="918" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip62"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl63" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip62)"><rect width="200" height="200" fill="#FFB3EE"/>
+    <path d="M38 114 A62 62 0 0 1 162 114" fill="none" stroke="#0B0B0B" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(100 116) scale(0.74) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#FFB3EE" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#FFB3EE"/></g>
+    <rect x="26" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect x="150" y="98" width="24" height="46" rx="12" fill="#0B0B0B" stroke="#FFB3EE" stroke-width="5"/><rect width="200" height="110" fill="url(#gl63)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="480" y="1016" font-size="19" font-weight="700" fill="#FFF">M4 · Mancha de fone</text><text x="480" y="1040" font-size="14" fill="#9A9A9A">A mancha de vinil ouvindo música</text><svg x="890" y="760" width="220" height="220" viewBox="0 0 200 200">
+  <clipPath id="clip64"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl65" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip64)"><rect width="200" height="200" fill="#F6F1EA"/>
+    <g transform="translate(100 94) scale(1.05) translate(-100 -100)"><g stroke="#F6F1EA" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#F6F1EA" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/></g>
+    <g transform="translate(100 116) scale(0.62) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/></g><rect width="200" height="110" fill="url(#gl65)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1130" y="830" width="64" height="64" viewBox="0 0 200 200">
+  <clipPath id="clip66"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl67" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip66)"><rect width="200" height="200" fill="#F6F1EA"/>
+    <g transform="translate(100 94) scale(1.05) translate(-100 -100)"><g stroke="#F6F1EA" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#F6F1EA" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/></g>
+    <g transform="translate(100 116) scale(0.62) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/></g><rect width="200" height="110" fill="url(#gl67)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1130" y="910" width="32" height="32" viewBox="0 0 200 200">
+  <clipPath id="clip68"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl69" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip68)"><rect width="200" height="200" fill="#F6F1EA"/>
+    <g transform="translate(100 94) scale(1.05) translate(-100 -100)"><g stroke="#F6F1EA" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#F6F1EA" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/></g>
+    <g transform="translate(100 116) scale(0.62) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/></g><rect width="200" height="110" fill="url(#gl69)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><svg x="1172" y="918" width="16" height="16" viewBox="0 0 200 200">
+  <clipPath id="clip70"><rect width="200" height="200" rx="46"/></clipPath>
+  <linearGradient id="gl71" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient>
+  <g clip-path="url(#clip70)"><rect width="200" height="200" fill="#F6F1EA"/>
+    <g transform="translate(100 94) scale(1.05) translate(-100 -100)"><g stroke="#F6F1EA" stroke-width="5" stroke-linejoin="round"><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/></g><path d="M80 66 C62 62 52 50 52 32 C62 44 72 48 90 54 Z" fill="#0B0B0B"/><path d="M120 66 C138 62 148 50 148 32 C138 44 128 48 110 54 Z" fill="#0B0B0B"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#F6F1EA" stroke-width="15"/>
+  <path d="M54 102 A46 46 0 0 1 146 102" fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"/>
+  <rect x="45" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/>
+  <rect x="135" y="88" width="20" height="38" rx="10" fill="#0B0B0B" stroke="#F6F1EA" stroke-width="4"/></g>
+    <g transform="translate(100 116) scale(0.62) translate(-100 -102)">
+  <path d="M62 44 C88 22 132 30 150 50 C164 64 158 80 170 96 C184 116 172 150 146 160 C128 168 118 156 100 166 C80 178 50 172 38 150 C26 130 40 114 34 96 C28 78 40 58 62 44 Z" fill="#0B0B0B"/>
+  <path d="M65.2 92.7 A36 36 0 0 1 90.7 67.2" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <path d="M134.8 111.3 A36 36 0 0 1 109.3 136.8" fill="none" stroke="#F6F1EA" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="102" r="20" fill="#FF2DA6"/><circle cx="100" cy="102" r="5" fill="#F6F1EA"/></g><rect width="200" height="110" fill="url(#gl71)"/></g>
+  <rect x="1" y="1" width="198" height="198" rx="45" fill="none" stroke="#FFF" stroke-opacity="0.12" stroke-width="2"/></svg><text x="890" y="1016" font-size="19" font-weight="700" fill="#FFF">H · Vaca-vinil</text><text x="890" y="1040" font-size="14" fill="#9A9A9A">Cabeça de mancha, com chifres e fone</text></svg>

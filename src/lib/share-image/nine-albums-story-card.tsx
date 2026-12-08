@@ -1,4 +1,5 @@
-import { DISCOWS_BRAND_PINK, DiscowsWordmark } from "@/components/brand/discows-wordmark"
+import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
+import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
 import { SHARE_IMAGE_TEXT_FONT_FAMILY } from "@/lib/share-image/share-image-font-families"
 import { truncateAtWordBoundary } from "@/lib/share-image/review-share-card"
 import {
@@ -6,13 +7,13 @@ import {
   type NineAlbumsPosterTheme,
 } from "@/lib/nine-albums/nine-albums-options"
 
-// The two official brand versions (60/30/10): background, ink, pink accent.
+// The two official brand versions: background, ink and the orange accent.
 const POSTER_THEME_COLORS: Record<
   NineAlbumsPosterTheme,
   { background: string; ink: string; mutedInk: string; tile: string }
 > = {
-  dark: { background: "#140C18", ink: "#FFF7F0", mutedInk: "#C9BFC4", tile: "#2A1F2E" },
-  light: { background: "#FFFFFF", ink: "#1A1020", mutedInk: "#5E5266", tile: "#F1ECEF" },
+  dark: { background: DISCOWS_BRAND_COLORS.ink, ink: DISCOWS_BRAND_COLORS.cream, mutedInk: "#B8AE9C", tile: "#1F1D1A" },
+  light: { background: DISCOWS_BRAND_COLORS.cream, ink: DISCOWS_BRAND_COLORS.ink, mutedInk: "#5C5346", tile: "#F2E2BD" },
 }
 
 const COVER_TILE_SIZE = 300
@@ -90,7 +91,7 @@ export function NineAlbumsStoryCard({ albums, handle, theme }: NineAlbumsStoryCa
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
-        <DiscowsWordmark height={72} inkColor={colors.ink} accentColor={DISCOWS_BRAND_PINK} />
+        <DiscowsWordmark height={72} inkColor={colors.ink} accentColor={DISCOWS_BRAND_COLORS.orange} />
         <div
           style={{
             display: "flex",
@@ -120,8 +121,8 @@ export function NineAlbumsStoryCard({ albums, handle, theme }: NineAlbumsStoryCa
             display: "flex",
             padding: "12px 28px",
             borderRadius: 999,
-            backgroundColor: DISCOWS_BRAND_PINK,
-            color: "#FFFFFF",
+            backgroundColor: DISCOWS_BRAND_COLORS.orange,
+            color: DISCOWS_BRAND_COLORS.ink,
             fontSize: 34,
             fontWeight: 700,
           }}

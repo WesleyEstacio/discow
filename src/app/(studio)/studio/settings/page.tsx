@@ -1,5 +1,6 @@
 import { CheckCircle2Icon, CircleDashedIcon, CircleMinusIcon, ShieldCheckIcon } from "lucide-react"
-import { DISCOWS_BRAND_PINK, DiscowsWordmark } from "@/components/brand/discows-wordmark"
+import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
+import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
 import { StudioPageHeader } from "@/components/studio/studio-page-header"
 import { Badge } from "@/components/ui/badge"
 import { countStudioAdmins, requireStudioAdmin } from "@/lib/studio/admin"
@@ -152,7 +153,7 @@ export default async function StudioSettingsPage() {
           <section aria-labelledby="brand-defaults" className={SETTINGS_CARD_CLASS_NAME}>
             <h2 id="brand-defaults" className="font-heading text-lg font-medium">Padrões da marca</h2>
             <div className="flex items-center justify-center rounded-lg bg-muted/40 py-6 text-foreground">
-              <DiscowsWordmark height={40} inkColor="currentColor" accentColor={DISCOWS_BRAND_PINK} />
+              <DiscowsWordmark height={40} inkColor="currentColor" accentColor={DISCOWS_BRAND_COLORS.orange} />
             </div>
             <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
               <dt className="text-muted-foreground">Tamanho dos slides</dt>

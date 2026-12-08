@@ -12,7 +12,8 @@ import {
   RowsIcon,
   SettingsIcon,
 } from "lucide-react"
-import { DISCOWS_BRAND_PINK, DiscowsWordmark } from "@/components/brand/discows-wordmark"
+import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
+import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -47,7 +48,7 @@ export function StudioSidebar({ adminEmail }: { adminEmail: string }) {
           aria-label="Discows Studio, visão geral"
           className="flex items-center gap-2.5 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <DiscowsWordmark height={30} inkColor="currentColor" accentColor={DISCOWS_BRAND_PINK} />
+          <DiscowsWordmark height={30} inkColor="currentColor" accentColor={DISCOWS_BRAND_COLORS.orange} />
           <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">Studio</span>
         </Link>
         <Button render={<Link href="/studio/create" />} nativeButton={false} className="md:w-full">
