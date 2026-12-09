@@ -82,6 +82,7 @@ import {
   readableTextColorFor,
   resolveSecondaryBackgroundColor,
   usesBlurredCoversBackground,
+  usesSnoutBackground,
   resolveSlideColors,
   resolveSlideComposition,
   SLIDE_BACKGROUND_KEYS,
@@ -503,6 +504,11 @@ export function SlideInspector({
               </FieldDescription>
             </div>
           ) : null}
+          {usesSnoutBackground(slide.backgroundStyle) ? (
+            <FieldDescription>
+              Os focinhos usam a cor de destaque. Combina com as cores Laranja, Preto e Creme Discows.
+            </FieldDescription>
+          ) : null}
         </Field>
 
         {slide.backgroundStyle === "cover-echo" ? (
@@ -825,7 +831,7 @@ export function SlideInspector({
                     />
                     <FieldDescription>
                       {slide.logoColor === "auto"
-                        ? "Preto em fundo claro e branco em fundo escuro. Não muda com a cor de destaque."
+                        ? "Preto com texto escuro e branco com texto claro. Em fundos laranja, o pingo do i fica da mesma cor do logo. Não muda com a cor de destaque."
                         : "Versão oficial da marca: não muda com as cores do slide."}
                     </FieldDescription>
                   </>

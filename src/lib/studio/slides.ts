@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { DEFAULT_SLIDE_FONTS, slideFontsSchema } from "@/lib/studio/studio-fonts"
 import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
+import { colorDistance } from "@/lib/studio/color-distance"
 
 export const SLIDE_WIDTH = 1080
 export const SLIDE_HEIGHT = 1350
@@ -62,6 +63,27 @@ export const SLIDE_BACKGROUNDS = {
   mint: { label: "Menta", background: "#d7f2e3", text: "#0f2a1e", mutedText: "#4d6e5d", accent: "#0f766e" },
   lilac: { label: "Lilás", background: "#e3d7ff", text: "#1d1238", mutedText: "#5d4f80", accent: "#6d3df5" },
   blush: { label: "Rosado", background: "#fbd9df", text: "#3a0f1c", mutedText: "#8a4b5a", accent: "#c2268f" },
+  "discows-orange": {
+    label: "Laranja Discows",
+    background: DISCOWS_BRAND_COLORS.orange,
+    text: DISCOWS_BRAND_COLORS.ink,
+    mutedText: "#5a2405",
+    accent: DISCOWS_BRAND_COLORS.ink,
+  },
+  "discows-ink": {
+    label: "Preto Discows",
+    background: DISCOWS_BRAND_COLORS.ink,
+    text: DISCOWS_BRAND_COLORS.cream,
+    mutedText: "#b9ad94",
+    accent: DISCOWS_BRAND_COLORS.orange,
+  },
+  "discows-cream": {
+    label: "Creme Discows",
+    background: DISCOWS_BRAND_COLORS.cream,
+    text: DISCOWS_BRAND_COLORS.ink,
+    mutedText: "#6b5a3c",
+    accent: DISCOWS_BRAND_COLORS.ink,
+  },
 } as const
 
 export type SlideBackgroundKey = keyof typeof SLIDE_BACKGROUNDS
@@ -82,6 +104,8 @@ export const BACKGROUND_STYLES = [
   "cover-echo",
   "full-cover",
   "album-colors",
+  "snout-pattern",
+  "giant-snout",
 ] as const
 export type BackgroundStyle = (typeof BACKGROUND_STYLES)[number]
 export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
@@ -99,6 +123,12 @@ export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
   "cover-echo": "Eco da capa",
   "full-cover": "Capa em tela cheia",
   "album-colors": "Cores dos discos, lado a lado",
+  "snout-pattern": "Estampa de focinhos",
+  "giant-snout": "Focinho gigante",
+}
+
+export function usesSnoutBackground(backgroundStyle: BackgroundStyle): boolean {
+  return backgroundStyle === "snout-pattern" || backgroundStyle === "giant-snout"
 }
 
 export function usesBlurredCoversBackground(backgroundStyle: BackgroundStyle): boolean {
@@ -274,13 +304,21 @@ const logoColorSchema = z.preprocess(
 
 // Always one of the official brand versions (brand/logo/vaca-de-fone/GUIA.md)
 // with the orange i-dot, so slide colors never recolor the logo.
-// "auto" picks black or white by the slide background.
+// "auto" picks black or white to match the slide text. On orange-like
+// backgrounds the orange i-dot would vanish, so the logo becomes the
+// one-color version the brand guide allows.
 const BRAND_LOGO_INK: Record<Exclude<LogoColor, "auto">, string> = { black: DISCOWS_BRAND_COLORS.ink, white: "#FFFFFF" }
+const MIN_DISTANCE_FOR_ORANGE_DOT = 100
 
-export function resolveLogoColors(logoColor: LogoColor, slideBackground: string): { ink: string; accent: string } {
-  const backgroundIsLight = readableTextColorFor(slideBackground) === "#17121b"
-  const resolvedLogoColor = logoColor === "auto" ? (backgroundIsLight ? "black" : "white") : logoColor
-  return { ink: BRAND_LOGO_INK[resolvedLogoColor], accent: DISCOWS_BRAND_COLORS.orange }
+export function resolveLogoColors(
+  logoColor: LogoColor,
+  { slideBackground, slideText }: { slideBackground: string; slideText: string }
+): { ink: string; accent: string } {
+  const textIsDark = readableTextColorFor(slideText) === "#f7f5fa"
+  const resolvedLogoColor = logoColor === "auto" ? (textIsDark ? "black" : "white") : logoColor
+  const ink = BRAND_LOGO_INK[resolvedLogoColor]
+  const orangeDotIsVisible = colorDistance(slideBackground, DISCOWS_BRAND_COLORS.orange) >= MIN_DISTANCE_FOR_ORANGE_DOT
+  return { ink, accent: orangeDotIsVisible ? DISCOWS_BRAND_COLORS.orange : ink }
 }
 
 export const SLIDE_ELEMENT_TOGGLES = ["showKicker", "showProgress", "showCoverCredit", "showSwipeHint", "showBrandMark"] as const
@@ -640,12 +678,15 @@ export type SlideColors = {
   accent: string
 }
 
-export function readableTextColorFor(hexColor: string): "#17121b" | "#f7f5fa" {
+function perceivedLuminance(hexColor: string): number {
   const red = parseInt(hexColor.slice(1, 3), 16)
   const green = parseInt(hexColor.slice(3, 5), 16)
   const blue = parseInt(hexColor.slice(5, 7), 16)
-  const perceivedLuminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255
-  return perceivedLuminance > 0.6 ? "#17121b" : "#f7f5fa"
+  return (0.299 * red + 0.587 * green + 0.114 * blue) / 255
+}
+
+export function readableTextColorFor(hexColor: string): "#17121b" | "#f7f5fa" {
+  return perceivedLuminance(hexColor) > 0.6 ? "#17121b" : "#f7f5fa"
 }
 
 export function hexToRgba(hexColor: string, alpha: number): string {
@@ -671,6 +712,22 @@ const DIAGONAL_ACCENT_WEIGHT = 0.24
 // background at the same strength the plain "Diagonal" uses.
 export function diagonalStrongTone(colors: SlideColors): string {
   return mixHexColors(colors.background, colors.accent, DIAGONAL_ACCENT_WEIGHT)
+}
+
+// The pattern sits behind the text, so its snouts get the same small step in
+// brightness from the background on any palette: black on orange, orange on
+// black and black on cream all read as a quiet texture.
+const SNOUT_PATTERN_LUMINANCE_STEP = 0.12
+const SNOUT_PATTERN_MIN_ACCENT_WEIGHT = 0.1
+const SNOUT_PATTERN_MAX_ACCENT_WEIGHT = 0.5
+
+export function snoutPatternColor(colors: SlideColors): string {
+  const luminanceGap = Math.abs(perceivedLuminance(colors.background) - perceivedLuminance(colors.accent))
+  const accentWeight = Math.min(
+    SNOUT_PATTERN_MAX_ACCENT_WEIGHT,
+    Math.max(SNOUT_PATTERN_MIN_ACCENT_WEIGHT, SNOUT_PATTERN_LUMINANCE_STEP / luminanceGap)
+  )
+  return mixHexColors(colors.background, colors.accent, accentWeight)
 }
 
 export function resolveSecondaryBackgroundColor(slide: StudioSlide, colors: SlideColors): string {

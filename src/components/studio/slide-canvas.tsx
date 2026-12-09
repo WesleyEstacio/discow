@@ -3,6 +3,7 @@ import type { StudioCoverSource } from "@/lib/db/schema"
 import { DiscowsSnout } from "@/components/brand/discows-snout"
 import { DiscowsInstagramBadge } from "@/components/brand/discows-symbol"
 import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
+import { GiantSnoutBackground, SnoutPatternBackground } from "@/components/studio/snout-background"
 import {
   arrangeBlurredCovers,
   BLURRED_COVERS_BLEED,
@@ -35,6 +36,7 @@ import {
   resolveLogoColors,
   resolveLogoZone,
   resolveSecondaryBackgroundColor,
+  snoutPatternColor,
   resolveSlideColors,
   resolveSlideComposition,
   SLIDE_HEIGHT,
@@ -188,7 +190,7 @@ export function SlideCanvas({
     return album ? [album] : []
   })
   const logoZone = resolveLogoZone(slide)
-  const logoColors = resolveLogoColors(slide.logoColor, colors.background)
+  const logoColors = resolveLogoColors(slide.logoColor, { slideBackground: colors.background, slideText: colors.text })
   const showsLogo = slide.showBrandMark && isGraphicBrandMark(slide.brandMarkStyle)
   const showsTextBrandMark = slide.showBrandMark && slide.brandMarkStyle === "text"
   const showsPositionedKicker = slide.showKicker && slide.kicker.length > 0 && slide.layout !== "album-pair"
@@ -487,6 +489,18 @@ function BackgroundDecoration({ slide, colors }: { slide: StudioSlide; colors: S
             border: `3px solid ${hexToRgba(colors.accent, 0.7)}`,
           }}
         />
+      )
+    case "snout-pattern":
+      return (
+        <div style={fullSlideLayer({})}>
+          <SnoutPatternBackground snoutColor={snoutPatternColor(colors)} backgroundColor={colors.background} />
+        </div>
+      )
+    case "giant-snout":
+      return (
+        <div style={fullSlideLayer({})}>
+          <GiantSnoutBackground snoutColor={colors.accent} backgroundColor={colors.background} />
+        </div>
       )
   }
 }
