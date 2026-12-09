@@ -83,6 +83,8 @@ import {
   resolveSecondaryBackgroundColor,
   usesBlurredCoversBackground,
   usesSnoutBackground,
+  GIANT_SNOUT_OVERLAY_LABELS,
+  GIANT_SNOUT_OVERLAYS,
   resolveSlideColors,
   resolveSlideComposition,
   SLIDE_BACKGROUND_KEYS,
@@ -510,6 +512,19 @@ export function SlideInspector({
             </FieldDescription>
           ) : null}
         </Field>
+
+        <div className="flex flex-col gap-2">
+          <OptionToggleField
+            label="Focinho gigante por cima do fundo"
+            options={GIANT_SNOUT_OVERLAYS}
+            optionLabels={GIANT_SNOUT_OVERLAY_LABELS}
+            value={slide.giantSnoutOverlay}
+            onChange={(giantSnoutOverlay) => onChange({ giantSnoutOverlay })}
+          />
+          <FieldDescription>
+            Fica no canto de cima, por cima de qualquer textura, inclusive das capas desfocadas.
+          </FieldDescription>
+        </div>
 
         {slide.backgroundStyle === "cover-echo" ? (
           <div className="flex flex-col gap-2">

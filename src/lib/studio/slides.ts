@@ -131,6 +131,22 @@ export function usesSnoutBackground(backgroundStyle: BackgroundStyle): boolean {
   return backgroundStyle === "snout-pattern" || backgroundStyle === "giant-snout"
 }
 
+// The giant snout can also sit on top of any texture, blurred covers
+// included, in one of the brand colors.
+export const GIANT_SNOUT_OVERLAYS = ["none", "cream", "orange", "ink"] as const
+export type GiantSnoutOverlay = (typeof GIANT_SNOUT_OVERLAYS)[number]
+export const GIANT_SNOUT_OVERLAY_LABELS: Record<GiantSnoutOverlay, string> = {
+  none: "Sem",
+  cream: "Creme",
+  orange: "Laranja",
+  ink: "Preto",
+}
+export const GIANT_SNOUT_OVERLAY_LOOKS: Record<Exclude<GiantSnoutOverlay, "none">, { color: string; opacity: number }> = {
+  cream: { color: DISCOWS_BRAND_COLORS.cream, opacity: 0.4 },
+  orange: { color: DISCOWS_BRAND_COLORS.orange, opacity: 0.9 },
+  ink: { color: DISCOWS_BRAND_COLORS.ink, opacity: 0.85 },
+}
+
 export function usesBlurredCoversBackground(backgroundStyle: BackgroundStyle): boolean {
   return backgroundStyle === "blurred-covers" || backgroundStyle === "blurred-covers-split"
 }
@@ -543,6 +559,7 @@ export const studioSlideSchema = z.object({
   firstPairWordHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   secondPairWordHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   showPairWordShadow: z.boolean().default(true),
+  giantSnoutOverlay: z.enum(GIANT_SNOUT_OVERLAYS).default("none"),
   showProgress: z.boolean().default(true),
   showCoverCredit: z.boolean().default(true),
   showSwipeHint: z.boolean().default(true),
@@ -653,6 +670,7 @@ export function createEmptySlide(layout: SlideLayout, overrides: Partial<StudioS
     firstPairWordHex: null,
     secondPairWordHex: null,
     showPairWordShadow: true,
+    giantSnoutOverlay: "none",
     showProgress: true,
     showCoverCredit: true,
     showSwipeHint: true,
