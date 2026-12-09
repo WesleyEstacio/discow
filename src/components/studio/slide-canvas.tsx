@@ -502,12 +502,6 @@ function BackgroundDecoration({ slide, colors }: { slide: StudioSlide; colors: S
           <SnoutPatternBackground snoutColor={snoutPatternColor(colors)} backgroundColor={colors.background} />
         </div>
       )
-    case "giant-snout":
-      return (
-        <div style={fullSlideLayer({})}>
-          <GiantSnoutBackground snoutColor={colors.accent} backgroundColor={colors.background} />
-        </div>
-      )
   }
 }
 

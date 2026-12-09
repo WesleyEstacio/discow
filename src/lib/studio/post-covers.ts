@@ -2,7 +2,7 @@ import "server-only"
 import type { SlideCanvasAlbum } from "@/components/studio/slide-canvas"
 import { getStudioAlbumsByIds } from "@/lib/studio/albums"
 import type { StudioPostSummary } from "@/lib/studio/posts"
-import { studioSlideSchema, type StudioSlide } from "@/lib/studio/slides"
+import { storedStudioSlideSchema, type StudioSlide } from "@/lib/studio/slides"
 
 export type PostCover = {
   slide: StudioSlide
@@ -15,7 +15,7 @@ export type PostCover = {
 export async function loadPostCovers(posts: StudioPostSummary[]): Promise<Map<string, PostCover>> {
   const coverSlidesByPostId = new Map<string, StudioSlide>()
   for (const post of posts) {
-    const parsedSlide = studioSlideSchema.safeParse(post.storedCoverSlide)
+    const parsedSlide = storedStudioSlideSchema.safeParse(post.storedCoverSlide)
     if (parsedSlide.success) coverSlidesByPostId.set(post.id, parsedSlide.data)
   }
 

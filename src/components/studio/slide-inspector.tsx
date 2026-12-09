@@ -82,7 +82,6 @@ import {
   readableTextColorFor,
   resolveSecondaryBackgroundColor,
   usesBlurredCoversBackground,
-  usesSnoutBackground,
   GIANT_SNOUT_OVERLAY_LABELS,
   GIANT_SNOUT_OVERLAYS,
   resolveSlideColors,
@@ -506,7 +505,7 @@ export function SlideInspector({
               </FieldDescription>
             </div>
           ) : null}
-          {usesSnoutBackground(slide.backgroundStyle) ? (
+          {slide.backgroundStyle === "snout-pattern" ? (
             <FieldDescription>
               Os focinhos usam a cor de destaque. Combina com as cores Laranja, Preto e Creme Discows.
             </FieldDescription>
