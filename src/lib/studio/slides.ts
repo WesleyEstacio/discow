@@ -126,8 +126,9 @@ export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
 }
 
 // The giant snout sits on top of any texture, blurred covers included, in
-// one of the brand colors.
-export const GIANT_SNOUT_OVERLAYS = ["none", "cream", "orange", "ink"] as const
+// one of the brand colors. Without a nostril color, the nostrils show the
+// slide background through the snout.
+export const GIANT_SNOUT_OVERLAYS = ["none", "cream", "orange", "ink", "ink-white-nostrils"] as const
 export type GiantSnoutOverlay = (typeof GIANT_SNOUT_OVERLAYS)[number]
 type VisibleGiantSnoutOverlay = Exclude<GiantSnoutOverlay, "none">
 export const GIANT_SNOUT_OVERLAY_LABELS: Record<GiantSnoutOverlay, string> = {
@@ -135,12 +136,18 @@ export const GIANT_SNOUT_OVERLAY_LABELS: Record<GiantSnoutOverlay, string> = {
   cream: "Creme",
   orange: "Laranja",
   ink: "Preto",
+  "ink-white-nostrils": "Preto com furos brancos",
 }
-export const GIANT_SNOUT_OVERLAY_LOOKS: Record<VisibleGiantSnoutOverlay, { color: string; opacity: number }> = {
-  cream: { color: DISCOWS_BRAND_COLORS.cream, opacity: 0.4 },
-  orange: { color: DISCOWS_BRAND_COLORS.orange, opacity: 0.9 },
-  ink: { color: DISCOWS_BRAND_COLORS.ink, opacity: 0.85 },
+export const GIANT_SNOUT_OVERLAY_LOOKS: Record<
+  VisibleGiantSnoutOverlay,
+  { color: string; opacity: number; nostrilColor: string | null }
+> = {
+  cream: { color: DISCOWS_BRAND_COLORS.cream, opacity: 0.4, nostrilColor: null },
+  orange: { color: DISCOWS_BRAND_COLORS.orange, opacity: 0.9, nostrilColor: null },
+  ink: { color: DISCOWS_BRAND_COLORS.ink, opacity: 0.85, nostrilColor: null },
+  "ink-white-nostrils": { color: DISCOWS_BRAND_COLORS.ink, opacity: 0.92, nostrilColor: "#FFFFFF" },
 }
+// Old "Focinho gigante" textures convert to the closest plain color.
 const VISIBLE_GIANT_SNOUT_OVERLAYS: readonly VisibleGiantSnoutOverlay[] = ["cream", "orange", "ink"]
 
 function closestGiantSnoutOverlay(colorHex: string): VisibleGiantSnoutOverlay {

@@ -31,7 +31,7 @@ const PATTERN_SNOUTS = arrangePatternSnouts()
 
 type SnoutBackgroundProps = {
   snoutColor: string
-  backgroundColor: string
+  nostrilColor: string
 }
 
 function snoutTransform({ x, y, tiltDegrees, scale }: { x: number; y: number; tiltDegrees: number; scale: number }): string {
@@ -40,7 +40,7 @@ function snoutTransform({ x, y, tiltDegrees, scale }: { x: number; y: number; ti
   return `translate(${x} ${y}) scale(${scale}) rotate(${tiltDegrees} ${centerX} ${centerY})`
 }
 
-export function SnoutPatternBackground({ snoutColor, backgroundColor }: SnoutBackgroundProps) {
+export function SnoutPatternBackground({ snoutColor, nostrilColor }: SnoutBackgroundProps) {
   return (
     <svg width={SLIDE_WIDTH} height={SLIDE_HEIGHT} viewBox={`0 0 ${SLIDE_WIDTH} ${SLIDE_HEIGHT}`} aria-hidden="true">
       {PATTERN_SNOUTS.map((placement) =>
@@ -48,7 +48,7 @@ export function SnoutPatternBackground({ snoutColor, backgroundColor }: SnoutBac
           key: placement.key,
           transform: snoutTransform({ ...placement, scale: PATTERN_SNOUT_SCALE }),
           snoutColor,
-          backgroundColor,
+          backgroundColor: nostrilColor,
         })
       )}
     </svg>
@@ -58,14 +58,14 @@ export function SnoutPatternBackground({ snoutColor, backgroundColor }: SnoutBac
 const GIANT_SNOUT_WIDTH = 756
 const GIANT_SNOUT_POSITION = { x: 560, y: -250, tiltDegrees: -12 }
 
-export function GiantSnoutBackground({ snoutColor, backgroundColor }: SnoutBackgroundProps) {
+export function GiantSnoutBackground({ snoutColor, nostrilColor }: SnoutBackgroundProps) {
   return (
     <svg width={SLIDE_WIDTH} height={SLIDE_HEIGHT} viewBox={`0 0 ${SLIDE_WIDTH} ${SLIDE_HEIGHT}`} aria-hidden="true">
       {snoutShapeOnSolidBackground({
         key: "giant-snout",
         transform: snoutTransform({ ...GIANT_SNOUT_POSITION, scale: GIANT_SNOUT_WIDTH / SNOUT_VIEWBOX.width }),
         snoutColor,
-        backgroundColor,
+        backgroundColor: nostrilColor,
       })}
     </svg>
   )

@@ -260,9 +260,7 @@ export function SlideCanvas({
         />
       ) : null}
       {slide.giantSnoutOverlay !== "none" ? (
-        <div style={fullSlideLayer({ opacity: GIANT_SNOUT_OVERLAY_LOOKS[slide.giantSnoutOverlay].opacity })}>
-          <GiantSnoutBackground snoutColor={GIANT_SNOUT_OVERLAY_LOOKS[slide.giantSnoutOverlay].color} backgroundColor={colors.background} />
-        </div>
+        <GiantSnoutOverlayLayer look={GIANT_SNOUT_OVERLAY_LOOKS[slide.giantSnoutOverlay]} slideBackground={colors.background} />
       ) : null}
 
       <div
@@ -414,6 +412,20 @@ function fullSlideLayer(style: CSSProperties): CSSProperties {
   return { position: "absolute", top: 0, left: 0, width: SLIDE_WIDTH, height: SLIDE_HEIGHT, display: "flex", ...style }
 }
 
+function GiantSnoutOverlayLayer({
+  look,
+  slideBackground,
+}: {
+  look: (typeof GIANT_SNOUT_OVERLAY_LOOKS)[keyof typeof GIANT_SNOUT_OVERLAY_LOOKS]
+  slideBackground: string
+}) {
+  return (
+    <div style={fullSlideLayer({ opacity: look.opacity })}>
+      <GiantSnoutBackground snoutColor={look.color} nostrilColor={look.nostrilColor ?? slideBackground} />
+    </div>
+  )
+}
+
 function BackgroundDecoration({ slide, colors }: { slide: StudioSlide; colors: SlideColors }) {
   switch (slide.backgroundStyle) {
     case "solid":
@@ -499,7 +511,7 @@ function BackgroundDecoration({ slide, colors }: { slide: StudioSlide; colors: S
     case "snout-pattern":
       return (
         <div style={fullSlideLayer({})}>
-          <SnoutPatternBackground snoutColor={snoutPatternColor(colors)} backgroundColor={colors.background} />
+          <SnoutPatternBackground snoutColor={snoutPatternColor(colors)} nostrilColor={colors.background} />
         </div>
       )
   }
