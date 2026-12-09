@@ -196,11 +196,24 @@ export const KICKER_STYLE_LABELS: Record<KickerStyle, string> = {
   plain: "Simples",
 }
 
-export const BRAND_MARK_STYLES = ["text", "logo"] as const
+export const BRAND_MARK_STYLES = ["text", "logo", "cow", "snout"] as const
 export type BrandMarkStyle = (typeof BRAND_MARK_STYLES)[number]
+export type GraphicBrandMarkStyle = Exclude<BrandMarkStyle, "text">
 export const BRAND_MARK_STYLE_LABELS: Record<BrandMarkStyle, string> = {
-  text: "Atual (discows.)",
-  logo: "Novo logo",
+  text: "Texto (discows.)",
+  logo: "Logotipo",
+  cow: "Vaquinha",
+  snout: "Focinho",
+}
+
+export function isGraphicBrandMark(brandMarkStyle: BrandMarkStyle): brandMarkStyle is GraphicBrandMarkStyle {
+  return brandMarkStyle !== "text"
+}
+
+// The Instagram badge has fixed official colors, so only the logotype and the
+// snout follow the "Cor do logo" option.
+export function brandMarkFollowsLogoColor(brandMarkStyle: BrandMarkStyle): boolean {
+  return brandMarkStyle === "logo" || brandMarkStyle === "snout"
 }
 
 export const SLIDE_ZONES = ["top", "content", "bottom"] as const

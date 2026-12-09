@@ -98,3 +98,14 @@ export function DiscowsAppIcon({ size, isDecorative = false, className }: Discow
     </svg>
   )
 }
+
+export function DiscowsInstagramBadge({ size }: { size: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 200 200" role="img" aria-label="Discows">
+      <circle cx={100} cy={100} r={100} fill={DISCOWS_BRAND_COLORS.cream} />
+      <g transform="translate(0 13)">
+        {cowLayers({ inkColor: DISCOWS_BRAND_COLORS.ink, headphonesColor: DISCOWS_BRAND_COLORS.orange })}
+      </g>
+    </svg>
+  )
+}

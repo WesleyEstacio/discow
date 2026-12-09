@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import type { StudioCoverSource } from "@/lib/db/schema"
+import { DiscowsSnout } from "@/components/brand/discows-snout"
+import { DiscowsInstagramBadge } from "@/components/brand/discows-symbol"
 import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
 import {
   arrangeBlurredCovers,
@@ -22,6 +24,7 @@ import {
   diagonalStrongTone,
   HEADLINE_SIZE_SCALE,
   hexToRgba,
+  isGraphicBrandMark,
   LOGO_SIZE_SCALE,
   MAX_ALBUMS_PER_COVER_SLIDE,
   mixHexColors,
@@ -40,6 +43,7 @@ import {
   type ContentPosition,
   type CoverGridTilt,
   type CtaRecapPosition,
+  type GraphicBrandMarkStyle,
   type SlideBackgroundImage,
   type SlideColors,
   type SlideComposition,
@@ -119,6 +123,22 @@ function resolveContentPosition(slide: StudioSlide): Exclude<ContentPosition, "a
 }
 
 const LOGO_BASE_HEIGHT_BY_ZONE: Record<SlideZone, number> = { top: 40, content: 84, bottom: 56 }
+// The round badge needs more height than the logotype to read at the same visual weight.
+const GRAPHIC_BRAND_MARK_HEIGHT_SCALE: Record<GraphicBrandMarkStyle, number> = { logo: 1, cow: 1.6, snout: 1 }
+
+type GraphicBrandMarkProps = {
+  style: GraphicBrandMarkStyle
+  baseHeight: number
+  inkColor: string
+  accentColor: string
+}
+
+function GraphicBrandMark({ style, baseHeight, inkColor, accentColor }: GraphicBrandMarkProps) {
+  const height = Math.round(baseHeight * GRAPHIC_BRAND_MARK_HEIGHT_SCALE[style])
+  if (style === "cow") return <DiscowsInstagramBadge size={height} />
+  if (style === "snout") return <DiscowsSnout height={height} color={inkColor} />
+  return <DiscowsWordmark height={height} inkColor={inkColor} accentColor={accentColor} />
+}
 const JUSTIFY_FOR_LOGO_ALIGNMENT: Record<ResolvedLogoAlignment, CSSProperties["justifyContent"]> = {
   left: "flex-start",
   center: "center",
@@ -169,16 +189,13 @@ export function SlideCanvas({
   })
   const logoZone = resolveLogoZone(slide)
   const logoColors = resolveLogoColors(slide.logoColor, colors.background)
-  const showsLogo = slide.showBrandMark && slide.brandMarkStyle === "logo"
+  const showsLogo = slide.showBrandMark && isGraphicBrandMark(slide.brandMarkStyle)
   const showsTextBrandMark = slide.showBrandMark && slide.brandMarkStyle === "text"
   const showsPositionedKicker = slide.showKicker && slide.kicker.length > 0 && slide.layout !== "album-pair"
-  const logo = (
-    <DiscowsWordmark
-      height={Math.round(LOGO_BASE_HEIGHT_BY_ZONE[logoZone] * LOGO_SIZE_SCALE[slide.logoSize])}
-      inkColor={logoColors.ink}
-      accentColor={logoColors.accent}
-    />
-  )
+  const logoHeight = LOGO_BASE_HEIGHT_BY_ZONE[logoZone] * LOGO_SIZE_SCALE[slide.logoSize]
+  const logo = isGraphicBrandMark(slide.brandMarkStyle) ? (
+    <GraphicBrandMark style={slide.brandMarkStyle} baseHeight={logoHeight} inkColor={logoColors.ink} accentColor={logoColors.accent} />
+  ) : null
   const kicker = <Kicker slide={slide} colors={colors} fontFamily={typography.kicker} />
   const logoAlignment = resolveLogoAlignment(slide)
   const showsLogoIn = (zone: SlideZone) => showsLogo && logoZone === zone
