@@ -62,6 +62,27 @@ export const SLIDE_BACKGROUNDS = {
   mint: { label: "Menta", background: "#d7f2e3", text: "#0f2a1e", mutedText: "#4d6e5d", accent: "#0f766e" },
   lilac: { label: "Lilás", background: "#e3d7ff", text: "#1d1238", mutedText: "#5d4f80", accent: "#6d3df5" },
   blush: { label: "Rosado", background: "#fbd9df", text: "#3a0f1c", mutedText: "#8a4b5a", accent: "#c2268f" },
+  "discows-orange": {
+    label: "Laranja Discows",
+    background: DISCOWS_BRAND_COLORS.orange,
+    text: DISCOWS_BRAND_COLORS.ink,
+    mutedText: "#5a2405",
+    accent: DISCOWS_BRAND_COLORS.ink,
+  },
+  "discows-ink": {
+    label: "Preto Discows",
+    background: DISCOWS_BRAND_COLORS.ink,
+    text: DISCOWS_BRAND_COLORS.cream,
+    mutedText: "#b9ad94",
+    accent: DISCOWS_BRAND_COLORS.orange,
+  },
+  "discows-cream": {
+    label: "Creme Discows",
+    background: DISCOWS_BRAND_COLORS.cream,
+    text: DISCOWS_BRAND_COLORS.ink,
+    mutedText: "#6b5a3c",
+    accent: DISCOWS_BRAND_COLORS.ink,
+  },
 } as const
 
 export type SlideBackgroundKey = keyof typeof SLIDE_BACKGROUNDS
