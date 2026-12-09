@@ -105,7 +105,6 @@ export const BACKGROUND_STYLES = [
   "full-cover",
   "album-colors",
   "snout-pattern",
-  "giant-snout",
 ] as const
 export type BackgroundStyle = (typeof BACKGROUND_STYLES)[number]
 export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
@@ -124,11 +123,59 @@ export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
   "full-cover": "Capa em tela cheia",
   "album-colors": "Cores dos discos, lado a lado",
   "snout-pattern": "Estampa de focinhos",
-  "giant-snout": "Focinho gigante",
 }
 
-export function usesSnoutBackground(backgroundStyle: BackgroundStyle): boolean {
-  return backgroundStyle === "snout-pattern" || backgroundStyle === "giant-snout"
+// The giant snout sits on top of any texture, blurred covers included, in
+// one of the brand colors.
+export const GIANT_SNOUT_OVERLAYS = ["none", "cream", "orange", "ink"] as const
+export type GiantSnoutOverlay = (typeof GIANT_SNOUT_OVERLAYS)[number]
+type VisibleGiantSnoutOverlay = Exclude<GiantSnoutOverlay, "none">
+export const GIANT_SNOUT_OVERLAY_LABELS: Record<GiantSnoutOverlay, string> = {
+  none: "Sem",
+  cream: "Creme",
+  orange: "Laranja",
+  ink: "Preto",
+}
+export const GIANT_SNOUT_OVERLAY_LOOKS: Record<VisibleGiantSnoutOverlay, { color: string; opacity: number }> = {
+  cream: { color: DISCOWS_BRAND_COLORS.cream, opacity: 0.4 },
+  orange: { color: DISCOWS_BRAND_COLORS.orange, opacity: 0.9 },
+  ink: { color: DISCOWS_BRAND_COLORS.ink, opacity: 0.85 },
+}
+const VISIBLE_GIANT_SNOUT_OVERLAYS: readonly VisibleGiantSnoutOverlay[] = ["cream", "orange", "ink"]
+
+function closestGiantSnoutOverlay(colorHex: string): VisibleGiantSnoutOverlay {
+  return VISIBLE_GIANT_SNOUT_OVERLAYS.reduce((closestOverlay, overlay) =>
+    colorDistance(colorHex, GIANT_SNOUT_OVERLAY_LOOKS[overlay].color) <
+    colorDistance(colorHex, GIANT_SNOUT_OVERLAY_LOOKS[closestOverlay].color)
+      ? overlay
+      : closestOverlay
+  )
+}
+
+function isStoredRecord(storedValue: unknown): storedValue is Record<string, unknown> {
+  return typeof storedValue === "object" && storedValue !== null && !Array.isArray(storedValue)
+}
+
+function readStoredAccentColor(storedSlide: Record<string, unknown>): string {
+  if (typeof storedSlide.accentHex === "string") return storedSlide.accentHex
+  if (typeof storedSlide.customBackgroundHex === "string") return readableTextColorFor(storedSlide.customBackgroundHex)
+  const paletteKey = SLIDE_BACKGROUND_KEYS.find((backgroundKey) => backgroundKey === storedSlide.backgroundKey)
+  return paletteKey ? SLIDE_BACKGROUNDS[paletteKey].accent : DISCOWS_BRAND_COLORS.orange
+}
+
+// "Focinho gigante" used to be a texture of its own, painted in the accent
+// color. Slides saved with it become blurred covers of the whole post with
+// the snout on top, in the brand color closest to that accent.
+const RETIRED_GIANT_SNOUT_STYLE = "giant-snout"
+
+function migrateRetiredSlideFields(storedSlide: unknown): unknown {
+  if (!isStoredRecord(storedSlide) || storedSlide.backgroundStyle !== RETIRED_GIANT_SNOUT_STYLE) return storedSlide
+  return {
+    ...storedSlide,
+    backgroundStyle: "blurred-covers",
+    blurredCoversSource: "carousel",
+    giantSnoutOverlay: closestGiantSnoutOverlay(readStoredAccentColor(storedSlide)),
+  }
 }
 
 export function usesBlurredCoversBackground(backgroundStyle: BackgroundStyle): boolean {
@@ -543,6 +590,7 @@ export const studioSlideSchema = z.object({
   firstPairWordHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   secondPairWordHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   showPairWordShadow: z.boolean().default(true),
+  giantSnoutOverlay: z.enum(GIANT_SNOUT_OVERLAYS).default("none"),
   showProgress: z.boolean().default(true),
   showCoverCredit: z.boolean().default(true),
   showSwipeHint: z.boolean().default(true),
@@ -562,7 +610,8 @@ export const studioSlideSchema = z.object({
 export type StudioSlide = z.infer<typeof studioSlideSchema>
 export type StoredStudioSlide = z.input<typeof studioSlideSchema>
 
-export const studioSlidesSchema = z.array(studioSlideSchema).min(1).max(MAX_SLIDES_PER_POST)
+export const storedStudioSlideSchema = z.preprocess(migrateRetiredSlideFields, studioSlideSchema)
+export const studioSlidesSchema = z.array(storedStudioSlideSchema).min(1).max(MAX_SLIDES_PER_POST)
 
 export function normalizeStoredSlides(storedSlides: unknown): StudioSlide[] {
   return studioSlidesSchema.parse(storedSlides)
@@ -584,7 +633,10 @@ const SLIDE_CONTENT_FIELDS = {
 export const studioSlideStyleSchema = studioSlideSchema.omit(SLIDE_CONTENT_FIELDS)
 export type StudioSlideStyle = z.infer<typeof studioSlideStyleSchema>
 export type StoredStudioSlideStyle = z.input<typeof studioSlideStyleSchema>
-export const studioSlideStylesSchema = z.array(studioSlideStyleSchema).min(1).max(MAX_SLIDES_PER_POST)
+export const studioSlideStylesSchema = z
+  .array(z.preprocess(migrateRetiredSlideFields, studioSlideStyleSchema))
+  .min(1)
+  .max(MAX_SLIDES_PER_POST)
 
 export function extractSlideStyles(slides: StudioSlide[]): StudioSlideStyle[] {
   return slides.map((slide) => studioSlideStyleSchema.parse(slide))
@@ -653,6 +705,7 @@ export function createEmptySlide(layout: SlideLayout, overrides: Partial<StudioS
     firstPairWordHex: null,
     secondPairWordHex: null,
     showPairWordShadow: true,
+    giantSnoutOverlay: "none",
     showProgress: true,
     showCoverCredit: true,
     showSwipeHint: true,

@@ -23,6 +23,7 @@ import {
   CASSETTE_SIZE_SCALE,
   DEFAULT_CASSETTE_SHELL_HEX,
   diagonalStrongTone,
+  GIANT_SNOUT_OVERLAY_LOOKS,
   HEADLINE_SIZE_SCALE,
   hexToRgba,
   isGraphicBrandMark,
@@ -257,6 +258,11 @@ export function SlideCanvas({
           effectsMode={backgroundEffectsMode}
           backgroundColor={colors.background}
         />
+      ) : null}
+      {slide.giantSnoutOverlay !== "none" ? (
+        <div style={fullSlideLayer({ opacity: GIANT_SNOUT_OVERLAY_LOOKS[slide.giantSnoutOverlay].opacity })}>
+          <GiantSnoutBackground snoutColor={GIANT_SNOUT_OVERLAY_LOOKS[slide.giantSnoutOverlay].color} backgroundColor={colors.background} />
+        </div>
       ) : null}
 
       <div
@@ -494,12 +500,6 @@ function BackgroundDecoration({ slide, colors }: { slide: StudioSlide; colors: S
       return (
         <div style={fullSlideLayer({})}>
           <SnoutPatternBackground snoutColor={snoutPatternColor(colors)} backgroundColor={colors.background} />
-        </div>
-      )
-    case "giant-snout":
-      return (
-        <div style={fullSlideLayer({})}>
-          <GiantSnoutBackground snoutColor={colors.accent} backgroundColor={colors.background} />
         </div>
       )
   }
