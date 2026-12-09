@@ -103,6 +103,8 @@ export const BACKGROUND_STYLES = [
   "cover-echo",
   "full-cover",
   "album-colors",
+  "snout-pattern",
+  "giant-snout",
 ] as const
 export type BackgroundStyle = (typeof BACKGROUND_STYLES)[number]
 export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
@@ -120,6 +122,12 @@ export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
   "cover-echo": "Eco da capa",
   "full-cover": "Capa em tela cheia",
   "album-colors": "Cores dos discos, lado a lado",
+  "snout-pattern": "Estampa de focinhos",
+  "giant-snout": "Focinho gigante",
+}
+
+export function usesSnoutBackground(backgroundStyle: BackgroundStyle): boolean {
+  return backgroundStyle === "snout-pattern" || backgroundStyle === "giant-snout"
 }
 
 export function usesBlurredCoversBackground(backgroundStyle: BackgroundStyle): boolean {
@@ -661,12 +669,15 @@ export type SlideColors = {
   accent: string
 }
 
-export function readableTextColorFor(hexColor: string): "#17121b" | "#f7f5fa" {
+function perceivedLuminance(hexColor: string): number {
   const red = parseInt(hexColor.slice(1, 3), 16)
   const green = parseInt(hexColor.slice(3, 5), 16)
   const blue = parseInt(hexColor.slice(5, 7), 16)
-  const perceivedLuminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255
-  return perceivedLuminance > 0.6 ? "#17121b" : "#f7f5fa"
+  return (0.299 * red + 0.587 * green + 0.114 * blue) / 255
+}
+
+export function readableTextColorFor(hexColor: string): "#17121b" | "#f7f5fa" {
+  return perceivedLuminance(hexColor) > 0.6 ? "#17121b" : "#f7f5fa"
 }
 
 export function hexToRgba(hexColor: string, alpha: number): string {
@@ -692,6 +703,22 @@ const DIAGONAL_ACCENT_WEIGHT = 0.24
 // background at the same strength the plain "Diagonal" uses.
 export function diagonalStrongTone(colors: SlideColors): string {
   return mixHexColors(colors.background, colors.accent, DIAGONAL_ACCENT_WEIGHT)
+}
+
+// The pattern sits behind the text, so its snouts get the same small step in
+// brightness from the background on any palette: black on orange, orange on
+// black and black on cream all read as a quiet texture.
+const SNOUT_PATTERN_LUMINANCE_STEP = 0.12
+const SNOUT_PATTERN_MIN_ACCENT_WEIGHT = 0.1
+const SNOUT_PATTERN_MAX_ACCENT_WEIGHT = 0.5
+
+export function snoutPatternColor(colors: SlideColors): string {
+  const luminanceGap = Math.abs(perceivedLuminance(colors.background) - perceivedLuminance(colors.accent))
+  const accentWeight = Math.min(
+    SNOUT_PATTERN_MAX_ACCENT_WEIGHT,
+    Math.max(SNOUT_PATTERN_MIN_ACCENT_WEIGHT, SNOUT_PATTERN_LUMINANCE_STEP / luminanceGap)
+  )
+  return mixHexColors(colors.background, colors.accent, accentWeight)
 }
 
 export function resolveSecondaryBackgroundColor(slide: StudioSlide, colors: SlideColors): string {

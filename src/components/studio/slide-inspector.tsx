@@ -82,6 +82,7 @@ import {
   readableTextColorFor,
   resolveSecondaryBackgroundColor,
   usesBlurredCoversBackground,
+  usesSnoutBackground,
   resolveSlideColors,
   resolveSlideComposition,
   SLIDE_BACKGROUND_KEYS,
@@ -502,6 +503,11 @@ export function SlideInspector({
                     : "Espalha e desfoca as capas. Sem álbuns no slide, usa todas as capas do post."}
               </FieldDescription>
             </div>
+          ) : null}
+          {usesSnoutBackground(slide.backgroundStyle) ? (
+            <FieldDescription>
+              Os focinhos usam a cor de destaque. Combina com as cores Laranja, Preto e Creme Discows.
+            </FieldDescription>
           ) : null}
         </Field>
 
