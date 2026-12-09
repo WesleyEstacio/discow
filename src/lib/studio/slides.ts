@@ -1,6 +1,7 @@
 import { z } from "zod"
 import { DEFAULT_SLIDE_FONTS, slideFontsSchema } from "@/lib/studio/studio-fonts"
 import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
+import { colorDistance } from "@/lib/studio/color-distance"
 
 export const SLIDE_WIDTH = 1080
 export const SLIDE_HEIGHT = 1350
@@ -303,13 +304,21 @@ const logoColorSchema = z.preprocess(
 
 // Always one of the official brand versions (brand/logo/vaca-de-fone/GUIA.md)
 // with the orange i-dot, so slide colors never recolor the logo.
-// "auto" picks black or white by the slide background.
+// "auto" picks black or white to match the slide text. On orange-like
+// backgrounds the orange i-dot would vanish, so the logo becomes the
+// one-color version the brand guide allows.
 const BRAND_LOGO_INK: Record<Exclude<LogoColor, "auto">, string> = { black: DISCOWS_BRAND_COLORS.ink, white: "#FFFFFF" }
+const MIN_DISTANCE_FOR_ORANGE_DOT = 100
 
-export function resolveLogoColors(logoColor: LogoColor, slideBackground: string): { ink: string; accent: string } {
-  const backgroundIsLight = readableTextColorFor(slideBackground) === "#17121b"
-  const resolvedLogoColor = logoColor === "auto" ? (backgroundIsLight ? "black" : "white") : logoColor
-  return { ink: BRAND_LOGO_INK[resolvedLogoColor], accent: DISCOWS_BRAND_COLORS.orange }
+export function resolveLogoColors(
+  logoColor: LogoColor,
+  { slideBackground, slideText }: { slideBackground: string; slideText: string }
+): { ink: string; accent: string } {
+  const textIsDark = readableTextColorFor(slideText) === "#f7f5fa"
+  const resolvedLogoColor = logoColor === "auto" ? (textIsDark ? "black" : "white") : logoColor
+  const ink = BRAND_LOGO_INK[resolvedLogoColor]
+  const orangeDotIsVisible = colorDistance(slideBackground, DISCOWS_BRAND_COLORS.orange) >= MIN_DISTANCE_FOR_ORANGE_DOT
+  return { ink, accent: orangeDotIsVisible ? DISCOWS_BRAND_COLORS.orange : ink }
 }
 
 export const SLIDE_ELEMENT_TOGGLES = ["showKicker", "showProgress", "showCoverCredit", "showSwipeHint", "showBrandMark"] as const
