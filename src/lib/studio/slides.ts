@@ -191,6 +191,16 @@ export function usesBlurredCoversBackground(backgroundStyle: BackgroundStyle): b
 
 export const MAX_BACKGROUND_SEED = 9999
 
+// The giant FROM/TO words can take their color from the covers: each word
+// from its own cover, or both from the most colorful cover of the pair.
+export const PAIR_WORD_COLOR_MODES = ["manual", "each-cover", "one-per-slide"] as const
+export type PairWordColorMode = (typeof PAIR_WORD_COLOR_MODES)[number]
+export const PAIR_WORD_COLOR_MODE_LABELS: Record<PairWordColorMode, string> = {
+  manual: "Manual",
+  "each-cover": "Cor de cada capa",
+  "one-per-slide": "Uma cor por slide",
+}
+
 // Each layout can be arranged in a few ways. The first option is the
 // original arrangement, so slides saved before compositions existed keep it.
 export const SLIDE_COMPOSITIONS_BY_LAYOUT = {
@@ -597,6 +607,7 @@ export const studioSlideSchema = z.object({
   firstPairWordHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   secondPairWordHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   showPairWordShadow: z.boolean().default(true),
+  pairWordColorMode: z.enum(PAIR_WORD_COLOR_MODES).default("manual"),
   giantSnoutOverlay: z.enum(GIANT_SNOUT_OVERLAYS).default("none"),
   showProgress: z.boolean().default(true),
   showCoverCredit: z.boolean().default(true),
@@ -712,6 +723,7 @@ export function createEmptySlide(layout: SlideLayout, overrides: Partial<StudioS
     firstPairWordHex: null,
     secondPairWordHex: null,
     showPairWordShadow: true,
+    pairWordColorMode: "manual",
     giantSnoutOverlay: "none",
     showProgress: true,
     showCoverCredit: true,
@@ -788,6 +800,53 @@ export function snoutPatternColor(colors: SlideColors): string {
     Math.max(SNOUT_PATTERN_MIN_ACCENT_WEIGHT, SNOUT_PATTERN_LUMINANCE_STEP / luminanceGap)
   )
   return mixHexColors(colors.background, colors.accent, accentWeight)
+}
+
+// Dark covers on a dark slide would vanish, so a cover color is lightened
+// (or darkened on a light slide) just until it stands apart from the background.
+const MIN_PAIR_WORD_LUMINANCE_GAP = 0.55
+const PAIR_WORD_MIX_WEIGHTS = Array.from({ length: 21 }, (_, stepIndex) => stepIndex * 0.05)
+
+function readableOnBackground(colorHex: string, backgroundHex: string): string {
+  const backgroundLuminance = perceivedLuminance(backgroundHex)
+  const contrastingExtreme = backgroundLuminance < 0.5 ? "#ffffff" : "#000000"
+  const standsApart = (candidateHex: string) =>
+    Math.abs(perceivedLuminance(candidateHex) - backgroundLuminance) >= MIN_PAIR_WORD_LUMINANCE_GAP
+  const readableWeight = PAIR_WORD_MIX_WEIGHTS.find((weight) => standsApart(mixHexColors(colorHex, contrastingExtreme, weight))) ?? 1
+  return mixHexColors(colorHex, contrastingExtreme, readableWeight)
+}
+
+function colorfulness(colorHex: string): number {
+  const channels = [1, 3, 5].map((channelStart) => parseInt(colorHex.slice(channelStart, channelStart + 2), 16))
+  return Math.max(...channels) - Math.min(...channels)
+}
+
+export function resolvePairWordColors(
+  slide: Pick<StudioSlide, "pairWordColorMode" | "firstPairWordHex" | "secondPairWordHex">,
+  coverColorHexes: [string | null, string | null],
+  colors: SlideColors
+): { firstWordHex: string; secondWordHex: string } {
+  const manualColors = { firstWordHex: slide.firstPairWordHex ?? colors.text, secondWordHex: slide.secondPairWordHex ?? colors.accent }
+  const [firstCoverHex, secondCoverHex] = coverColorHexes
+
+  switch (slide.pairWordColorMode) {
+    case "manual":
+      return manualColors
+    case "each-cover":
+      return {
+        firstWordHex: firstCoverHex ? readableOnBackground(firstCoverHex, colors.background) : manualColors.firstWordHex,
+        secondWordHex: secondCoverHex ? readableOnBackground(secondCoverHex, colors.background) : manualColors.secondWordHex,
+      }
+    case "one-per-slide": {
+      const knownCoverHexes = coverColorHexes.filter((coverHex) => coverHex !== null)
+      if (knownCoverHexes.length === 0) return manualColors
+      const mostColorfulCoverHex = knownCoverHexes.reduce((mostColorful, coverHex) =>
+        colorfulness(coverHex) > colorfulness(mostColorful) ? coverHex : mostColorful
+      )
+      const sharedWordHex = readableOnBackground(mostColorfulCoverHex, colors.background)
+      return { firstWordHex: sharedWordHex, secondWordHex: sharedWordHex }
+    }
+  }
 }
 
 export function resolveSecondaryBackgroundColor(slide: StudioSlide, colors: SlideColors): string {

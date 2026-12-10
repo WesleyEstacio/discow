@@ -73,6 +73,8 @@ import {
   MAX_ALBUM_COVER_RADIUS_PERCENT,
   MAX_ALBUMS_BY_LAYOUT,
   MAX_BACKGROUND_SEED,
+  PAIR_WORD_COLOR_MODE_LABELS,
+  PAIR_WORD_COLOR_MODES,
   pickSlideElementToggles,
   pickSlideFonts,
   PROGRESS_ALIGNMENT_LABELS,
@@ -605,27 +607,49 @@ export function SlideInspector({
 
         {usesGiantPairWords ? (
           <>
-            <OverridableColorField
-              id="slide-first-pair-word-color"
-              label="Cor da primeira palavra gigante"
-              color={slide.firstPairWordHex ?? currentColors.text}
-              fallbackColor="#f7f5fa"
-              isOverridden={slide.firstPairWordHex !== null}
-              automaticHint="Segue a cor do texto"
-              resetLabel="Seguir a cor do texto"
-              onChange={(firstPairWordHex) => onChange({ firstPairWordHex })}
-            />
+            <div className="flex flex-col gap-2">
+              <OptionToggleField
+                label="Cor das palavras gigantes"
+                options={PAIR_WORD_COLOR_MODES}
+                optionLabels={PAIR_WORD_COLOR_MODE_LABELS}
+                value={slide.pairWordColorMode}
+                onChange={(pairWordColorMode) => onChange({ pairWordColorMode })}
+              />
+              {slide.pairWordColorMode !== "manual" ? (
+                <FieldDescription>
+                  {slide.pairWordColorMode === "each-cover"
+                    ? "Cada palavra usa a cor principal do seu disco."
+                    : "As duas palavras usam a cor do disco mais colorido do par."}{" "}
+                  Cores escuras ficam mais claras até dar para ler sobre o fundo.
+                </FieldDescription>
+              ) : null}
+            </div>
 
-            <OverridableColorField
-              id="slide-second-pair-word-color"
-              label="Cor da segunda palavra gigante"
-              color={slide.secondPairWordHex ?? currentAccentColor}
-              fallbackColor="#e879c9"
-              isOverridden={slide.secondPairWordHex !== null}
-              automaticHint="Segue a cor de destaque"
-              resetLabel="Seguir a cor de destaque"
-              onChange={(secondPairWordHex) => onChange({ secondPairWordHex })}
-            />
+            {slide.pairWordColorMode === "manual" ? (
+              <>
+                <OverridableColorField
+                  id="slide-first-pair-word-color"
+                  label="Cor da primeira palavra gigante"
+                  color={slide.firstPairWordHex ?? currentColors.text}
+                  fallbackColor="#f7f5fa"
+                  isOverridden={slide.firstPairWordHex !== null}
+                  automaticHint="Segue a cor do texto"
+                  resetLabel="Seguir a cor do texto"
+                  onChange={(firstPairWordHex) => onChange({ firstPairWordHex })}
+                />
+
+                <OverridableColorField
+                  id="slide-second-pair-word-color"
+                  label="Cor da segunda palavra gigante"
+                  color={slide.secondPairWordHex ?? currentAccentColor}
+                  fallbackColor="#e879c9"
+                  isOverridden={slide.secondPairWordHex !== null}
+                  automaticHint="Segue a cor de destaque"
+                  resetLabel="Seguir a cor de destaque"
+                  onChange={(secondPairWordHex) => onChange({ secondPairWordHex })}
+                />
+              </>
+            ) : null}
 
             <Field orientation="horizontal">
               <Checkbox
