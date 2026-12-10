@@ -802,18 +802,59 @@ export function snoutPatternColor(colors: SlideColors): string {
   return mixHexColors(colors.background, colors.accent, accentWeight)
 }
 
+type HslColor = { hue: number; saturation: number; lightness: number }
+
+function hexToHsl(colorHex: string): HslColor {
+  const [red, green, blue] = [1, 3, 5].map((channelStart) => parseInt(colorHex.slice(channelStart, channelStart + 2), 16) / 255) as [number, number, number]
+  const maxChannel = Math.max(red, green, blue)
+  const minChannel = Math.min(red, green, blue)
+  const lightness = (maxChannel + minChannel) / 2
+  const channelRange = maxChannel - minChannel
+  if (channelRange === 0) return { hue: 0, saturation: 0, lightness }
+
+  const saturation = channelRange / (1 - Math.abs(2 * lightness - 1))
+  const hueSector =
+    maxChannel === red
+      ? ((green - blue) / channelRange + 6) % 6
+      : maxChannel === green
+        ? (blue - red) / channelRange + 2
+        : (red - green) / channelRange + 4
+  return { hue: hueSector * 60, saturation, lightness }
+}
+
+function hslToHex({ hue, saturation, lightness }: HslColor): string {
+  const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation
+  const channelAt = (offset: number) => {
+    const hueStep = (offset + hue / 30) % 12
+    return lightness - chroma / 2 * Math.max(-1, Math.min(hueStep - 3, 9 - hueStep, 1))
+  }
+  const toHexChannel = (channel: number) => Math.round(channel * 255).toString(16).padStart(2, "0")
+  return `#${toHexChannel(channelAt(0))}${toHexChannel(channelAt(8))}${toHexChannel(channelAt(4))}`
+}
+
 // Dark covers on a dark slide would vanish, so a cover color is lightened
-// (or darkened on a light slide) just until it stands apart from the background.
-const MIN_PAIR_WORD_LUMINANCE_GAP = 0.55
-const PAIR_WORD_MIX_WEIGHTS = Array.from({ length: 21 }, (_, stepIndex) => stepIndex * 0.05)
+// (or darkened on a light slide) just until it stands apart from the
+// background. Only the lightness moves, so the color keeps its saturation
+// instead of fading into a pastel.
+const MIN_PAIR_WORD_LUMINANCE_GAP = 0.45
+const PAIR_WORD_LIGHTNESS_STEP = 0.02
 
 function readableOnBackground(colorHex: string, backgroundHex: string): string {
   const backgroundLuminance = perceivedLuminance(backgroundHex)
-  const contrastingExtreme = backgroundLuminance < 0.5 ? "#ffffff" : "#000000"
+  const lightnessDirection = backgroundLuminance < 0.5 ? 1 : -1
   const standsApart = (candidateHex: string) =>
     Math.abs(perceivedLuminance(candidateHex) - backgroundLuminance) >= MIN_PAIR_WORD_LUMINANCE_GAP
-  const readableWeight = PAIR_WORD_MIX_WEIGHTS.find((weight) => standsApart(mixHexColors(colorHex, contrastingExtreme, weight))) ?? 1
-  return mixHexColors(colorHex, contrastingExtreme, readableWeight)
+  const coverColor = hexToHsl(colorHex)
+  const lightnessLimit = lightnessDirection > 0 ? 1 : 0
+
+  let candidateLightness = coverColor.lightness
+  let candidateHex = colorHex
+  while (!standsApart(candidateHex) && candidateLightness !== lightnessLimit) {
+    const nextLightness = candidateLightness + lightnessDirection * PAIR_WORD_LIGHTNESS_STEP
+    candidateLightness = lightnessDirection > 0 ? Math.min(1, nextLightness) : Math.max(0, nextLightness)
+    candidateHex = hslToHex({ ...coverColor, lightness: candidateLightness })
+  }
+  return candidateHex
 }
 
 function colorfulness(colorHex: string): number {
