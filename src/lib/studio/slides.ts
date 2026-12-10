@@ -836,29 +836,23 @@ function hslToHex({ hue, saturation, lightness }: HslColor): string {
   return `#${toHexChannel(channelAt(0))}${toHexChannel(channelAt(8))}${toHexChannel(channelAt(4))}`
 }
 
-// Dark covers on a dark slide would vanish, so a cover color is lightened
-// (or darkened on a light slide) just until it stands apart from the
-// background. Only the lightness moves, so the color keeps its saturation
-// instead of fading into a pastel.
-const MIN_PAIR_WORD_LUMINANCE_GAP = 0.45
-const PAIR_WORD_LIGHTNESS_STEP = 0.02
+// The cover color becomes a light pastel on dark slides (or a deep tone on
+// light ones): every word stays readable and the carousel shares one family
+// of tones. Near-gray colors keep their low saturation instead of being
+// tinted with a hue they don't have.
+const PAIR_WORD_LIGHTNESS_ON_DARK = 0.78
+const PAIR_WORD_LIGHTNESS_ON_LIGHT = 0.32
+const MIN_PAIR_WORD_TINT_SATURATION = 0.75
+const NEAR_GRAY_SATURATION = 0.12
 
-function readableOnBackground(colorHex: string, backgroundHex: string): string {
-  const backgroundLuminance = perceivedLuminance(backgroundHex)
-  const lightnessDirection = backgroundLuminance < 0.5 ? 1 : -1
-  const standsApart = (candidateHex: string) =>
-    Math.abs(perceivedLuminance(candidateHex) - backgroundLuminance) >= MIN_PAIR_WORD_LUMINANCE_GAP
+function pairWordTint(colorHex: string, backgroundHex: string): string {
   const coverColor = hexToHsl(colorHex)
-  const lightnessLimit = lightnessDirection > 0 ? 1 : 0
-
-  let candidateLightness = coverColor.lightness
-  let candidateHex = colorHex
-  while (!standsApart(candidateHex) && candidateLightness !== lightnessLimit) {
-    const nextLightness = candidateLightness + lightnessDirection * PAIR_WORD_LIGHTNESS_STEP
-    candidateLightness = lightnessDirection > 0 ? Math.min(1, nextLightness) : Math.max(0, nextLightness)
-    candidateHex = hslToHex({ ...coverColor, lightness: candidateLightness })
-  }
-  return candidateHex
+  const isNearGray = coverColor.saturation < NEAR_GRAY_SATURATION
+  return hslToHex({
+    hue: coverColor.hue,
+    saturation: isNearGray ? coverColor.saturation : Math.max(MIN_PAIR_WORD_TINT_SATURATION, coverColor.saturation),
+    lightness: perceivedLuminance(backgroundHex) < 0.5 ? PAIR_WORD_LIGHTNESS_ON_DARK : PAIR_WORD_LIGHTNESS_ON_LIGHT,
+  })
 }
 
 function colorfulness(colorHex: string): number {
@@ -879,8 +873,8 @@ export function resolvePairWordColors(
       return manualColors
     case "each-cover":
       return {
-        firstWordHex: firstCoverHex ? readableOnBackground(firstCoverHex, colors.background) : manualColors.firstWordHex,
-        secondWordHex: secondCoverHex ? readableOnBackground(secondCoverHex, colors.background) : manualColors.secondWordHex,
+        firstWordHex: firstCoverHex ? pairWordTint(firstCoverHex, colors.background) : manualColors.firstWordHex,
+        secondWordHex: secondCoverHex ? pairWordTint(secondCoverHex, colors.background) : manualColors.secondWordHex,
       }
     case "one-per-slide": {
       const knownCoverHexes = coverColorHexes.filter((coverHex) => coverHex !== null)
@@ -888,7 +882,7 @@ export function resolvePairWordColors(
       const mostColorfulCoverHex = knownCoverHexes.reduce((mostColorful, coverHex) =>
         colorfulness(coverHex) > colorfulness(mostColorful) ? coverHex : mostColorful
       )
-      const sharedWordHex = readableOnBackground(mostColorfulCoverHex, colors.background)
+      const sharedWordHex = pairWordTint(mostColorfulCoverHex, colors.background)
       return { firstWordHex: sharedWordHex, secondWordHex: sharedWordHex }
     }
   }
