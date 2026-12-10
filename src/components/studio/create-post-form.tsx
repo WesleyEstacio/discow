@@ -84,7 +84,7 @@ function matchesAlbumFilter(album: CreatePostAlbumOption, filterText: string): b
 }
 
 export function CreatePostForm({ template, albums, formatPreview, defaultBackgroundImages, postPresets, action }: CreatePostFormProps) {
-  const [presetId, setPresetId] = useState(NO_PRESET_ID)
+  const [presetId, setPresetId] = useState(postPresets[0]?.id ?? NO_PRESET_ID)
   const [formState, formAction] = useActionState(action, INITIAL_CREATE_POST_STATE)
   const [language, setLanguage] = useState<PostLanguage>("pt")
   const [selectedAlbumIdsBySlot, setSelectedAlbumIdsBySlot] = useState<Record<string, string[]>>(() =>
