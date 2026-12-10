@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react"
 import type { StudioCoverSource } from "@/lib/db/schema"
+import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
 import { DiscowsSnout } from "@/components/brand/discows-snout"
 import { DiscowsInstagramBadge } from "@/components/brand/discows-symbol"
 import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
@@ -1389,14 +1390,6 @@ function CtaBody({
   composition: SlideComposition
   typography: SlideTypography
 }) {
-  const buttonColor = slide.ctaButtonHex ?? colors.text
-  const filledButtonTextColor = slide.ctaButtonHex ? readableTextColorFor(slide.ctaButtonHex) : colors.background
-  const websiteStyles: Record<"classic" | "outline" | "minimal", CSSProperties> = {
-    classic: { padding: "22px 46px", borderRadius: 999, backgroundColor: buttonColor, color: filledButtonTextColor, boxShadow: COVER_SHADOW },
-    outline: { padding: "20px 44px", borderRadius: 999, border: `3px solid ${buttonColor}`, color: buttonColor },
-    minimal: { paddingBottom: 6, borderBottom: `4px solid ${slide.ctaButtonHex ?? colors.accent}`, color: colors.text },
-  }
-  const websiteStyle = composition === "outline" || composition === "minimal" ? websiteStyles[composition] : websiteStyles.classic
   const headlineBaseSize = CTA_COMPACT_HEADLINE_COMPOSITIONS.includes(composition) ? 80 : 92
   const recap = composition === "duel-list" ? (
     <DuelTitleList slide={slide} carouselAlbums={carouselAlbums} colors={colors} />
@@ -1422,13 +1415,94 @@ function CtaBody({
         alignment={slide.textAlign}
         style={{ fontSize: 36, lineHeight: 1.35, marginTop: 36, color: colors.mutedText }}
       />
-      {slide.showCtaWebsite ? (
-        <div style={{ display: "flex", alignItems: "center", marginTop: 60, fontSize: 30, fontWeight: 700, ...websiteStyle }}>
-          <span>discows.com</span>
-          <span style={{ marginLeft: 14 }}>→</span>
-        </div>
-      ) : null}
+      {slide.showCtaWebsite ? <CtaWebsite slide={slide} colors={colors} composition={composition} /> : null}
       {slide.ctaRecapPosition === "below" ? recap : null}
+    </div>
+  )
+}
+
+const CTA_WEBSITE_ADDRESS = "www.discows.com"
+
+function CtaWebsite({ slide, colors, composition }: { slide: StudioSlide; colors: SlideColors; composition: SlideComposition }) {
+  const brandColor = slide.ctaButtonHex ?? DISCOWS_BRAND_COLORS.orange
+  const rowStyle: CSSProperties = { display: "flex", alignItems: "center", marginTop: 60 }
+
+  switch (slide.ctaWebsiteStyle) {
+    case "glass":
+      return (
+        <div
+          style={{
+            ...rowStyle,
+            padding: "20px 40px",
+            borderRadius: 999,
+            backgroundColor: hexToRgba(colors.text, 0.1),
+            border: `2px solid ${hexToRgba(colors.text, 0.22)}`,
+            color: colors.text,
+            fontSize: 28,
+            fontWeight: 600,
+            letterSpacing: 1,
+          }}
+        >
+          <div style={{ display: "flex", width: 12, height: 12, borderRadius: 999, backgroundColor: brandColor, marginRight: 16 }} />
+          {CTA_WEBSITE_ADDRESS}
+        </div>
+      )
+    case "brand-pill":
+      return (
+        <div
+          style={{
+            ...rowStyle,
+            padding: "20px 44px",
+            borderRadius: 999,
+            backgroundColor: brandColor,
+            color: readableTextColorFor(brandColor),
+            fontSize: 28,
+            fontWeight: 800,
+            letterSpacing: 1,
+            boxShadow: COVER_SHADOW,
+          }}
+        >
+          {CTA_WEBSITE_ADDRESS}
+        </div>
+      )
+    case "snout":
+      return (
+        <div style={{ ...rowStyle, color: colors.text, fontSize: 30, fontWeight: 700, letterSpacing: 0.5 }}>
+          <div style={{ display: "flex", marginRight: 16 }}>
+            <DiscowsSnout height={30} color={brandColor} />
+          </div>
+          {CTA_WEBSITE_ADDRESS}
+        </div>
+      )
+    case "spaced": {
+      const dividerLine = <div style={{ display: "flex", width: 56, height: 2, backgroundColor: hexToRgba(colors.text, 0.35) }} />
+      return (
+        <div style={{ ...rowStyle, color: colors.mutedText, fontSize: 24, fontWeight: 600, letterSpacing: 6 }}>
+          {dividerLine}
+          <span style={{ margin: "0 22px" }}>{CTA_WEBSITE_ADDRESS.toUpperCase()}</span>
+          {dividerLine}
+        </div>
+      )
+    }
+    case "model":
+      return <CtaWebsiteFromComposition slide={slide} colors={colors} composition={composition} />
+  }
+}
+
+function CtaWebsiteFromComposition({ slide, colors, composition }: { slide: StudioSlide; colors: SlideColors; composition: SlideComposition }) {
+  const buttonColor = slide.ctaButtonHex ?? colors.text
+  const filledButtonTextColor = slide.ctaButtonHex ? readableTextColorFor(slide.ctaButtonHex) : colors.background
+  const websiteStyles: Record<"classic" | "outline" | "minimal", CSSProperties> = {
+    classic: { padding: "22px 46px", borderRadius: 999, backgroundColor: buttonColor, color: filledButtonTextColor, boxShadow: COVER_SHADOW },
+    outline: { padding: "20px 44px", borderRadius: 999, border: `3px solid ${buttonColor}`, color: buttonColor },
+    minimal: { paddingBottom: 6, borderBottom: `4px solid ${slide.ctaButtonHex ?? colors.accent}`, color: colors.text },
+  }
+  const websiteStyle = composition === "outline" || composition === "minimal" ? websiteStyles[composition] : websiteStyles.classic
+
+  return (
+    <div style={{ display: "flex", alignItems: "center", marginTop: 60, fontSize: 30, fontWeight: 700, ...websiteStyle }}>
+      <span>discows.com</span>
+      <span style={{ marginLeft: 14 }}>→</span>
     </div>
   )
 }

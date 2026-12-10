@@ -507,6 +507,17 @@ export const BLURRED_COVERS_SOURCE_LABELS: Record<BlurredCoversSource, string> =
   carousel: "Todas as capas do post",
 }
 
+// "model" keeps the look each final-slide composition already had.
+export const CTA_WEBSITE_STYLES = ["model", "glass", "brand-pill", "snout", "spaced"] as const
+export type CtaWebsiteStyle = (typeof CTA_WEBSITE_STYLES)[number]
+export const CTA_WEBSITE_STYLE_LABELS: Record<CtaWebsiteStyle, string> = {
+  model: "Do modelo",
+  glass: "Vidro",
+  "brand-pill": "Pílula",
+  snout: "Focinho",
+  spaced: "Espaçado",
+}
+
 export const CTA_RECAP_POSITIONS = ["above", "below"] as const
 export type CtaRecapPosition = (typeof CTA_RECAP_POSITIONS)[number]
 export const CTA_RECAP_POSITION_LABELS: Record<CtaRecapPosition, string> = {
@@ -598,6 +609,7 @@ export const studioSlideSchema = z.object({
   ctaButtonHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   ctaEmptySlotHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   showCtaWebsite: z.boolean().default(true),
+  ctaWebsiteStyle: z.enum(CTA_WEBSITE_STYLES).default("model"),
   backgroundImage: slideBackgroundImageSchema.nullable().default(null),
   backgroundSeed: z.number().int().min(0).max(MAX_BACKGROUND_SEED).default(0),
   blurredCoversSource: z.enum(BLURRED_COVERS_SOURCES).default("slide"),
@@ -715,6 +727,7 @@ export function createEmptySlide(layout: SlideLayout, overrides: Partial<StudioS
     ctaButtonHex: null,
     ctaEmptySlotHex: null,
     showCtaWebsite: true,
+    ctaWebsiteStyle: "model",
     backgroundImage: null,
     backgroundSeed: 0,
     blurredCoversSource: "slide",
