@@ -105,6 +105,7 @@ export const BACKGROUND_STYLES = [
   "full-cover",
   "album-colors",
   "snout-pattern",
+  "panorama",
 ] as const
 export type BackgroundStyle = (typeof BACKGROUND_STYLES)[number]
 export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
@@ -123,6 +124,7 @@ export const BACKGROUND_STYLE_LABELS: Record<BackgroundStyle, string> = {
   "full-cover": "Capa em tela cheia",
   "album-colors": "Cores dos discos, lado a lado",
   "snout-pattern": "Estampa de focinhos",
+  panorama: "Panorama contínuo",
 }
 
 // The giant snout sits on top of any texture, blurred covers included, in
@@ -204,15 +206,15 @@ export const PAIR_WORD_COLOR_MODE_LABELS: Record<PairWordColorMode, string> = {
 // Each layout can be arranged in a few ways. The first option is the
 // original arrangement, so slides saved before compositions existed keep it.
 export const SLIDE_COMPOSITIONS_BY_LAYOUT = {
-  cover: ["collage", "spotlight", "mosaic", "stack", "poster", "type", "fan-deck", "cassette", "podium", "mystery"],
-  album: ["classic", "side", "vinyl", "poster", "taped", "now-playing"],
+  cover: ["collage", "spotlight", "mosaic", "stack", "poster", "type", "fan-deck", "cassette", "podium", "mystery", "color-fan"],
+  album: ["classic", "side", "vinyl", "poster", "taped", "now-playing", "panorama"],
   "ranked-album": ["classic", "giant-number", "side", "rosette"],
   "album-pair": ["diagonal", "mirrored", "from-to", "from-to-mirrored"],
   "album-grid": ["classic", "tight", "swatch-cards", "split-screen"],
   "album-list": ["classic", "cards", "j-card", "leaderboard", "cover-tiles"],
   text: ["classic", "card", "accent-bar", "notebook", "certificate"],
   quote: ["classic", "card"],
-  cta: ["classic", "outline", "minimal", "subtle", "checklist", "grid", "duel-list"],
+  cta: ["classic", "outline", "minimal", "subtle", "checklist", "grid", "duel-list", "vinyl-record"],
 } as const satisfies Record<SlideLayout, readonly string[]>
 
 export type SlideComposition = (typeof SLIDE_COMPOSITIONS_BY_LAYOUT)[SlideLayout][number]
@@ -257,6 +259,9 @@ export const SLIDE_COMPOSITION_LABELS: Record<SlideComposition, string> = {
   mirrored: "Diagonal invertida",
   "from-to": "From → To",
   "from-to-mirrored": "From → To invertido",
+  "color-fan": "Leque de capas",
+  panorama: "Panorama",
+  "vinyl-record": "Vinil com focinho",
 }
 
 // These compositions turn the kicker and headline into giant words, so the
@@ -767,7 +772,7 @@ export type SlideColors = {
   accent: string
 }
 
-function perceivedLuminance(hexColor: string): number {
+export function perceivedLuminance(hexColor: string): number {
   const red = parseInt(hexColor.slice(1, 3), 16)
   const green = parseInt(hexColor.slice(3, 5), 16)
   const blue = parseInt(hexColor.slice(5, 7), 16)
@@ -819,9 +824,9 @@ export function snoutPatternColor(colors: SlideColors): string {
   return mixHexColors(colors.background, colors.accent, accentWeight)
 }
 
-type HslColor = { hue: number; saturation: number; lightness: number }
+export type HslColor = { hue: number; saturation: number; lightness: number }
 
-function hexToHsl(colorHex: string): HslColor {
+export function hexToHsl(colorHex: string): HslColor {
   const [red, green, blue] = [1, 3, 5].map((channelStart) => parseInt(colorHex.slice(channelStart, channelStart + 2), 16) / 255) as [number, number, number]
   const maxChannel = Math.max(red, green, blue)
   const minChannel = Math.min(red, green, blue)
@@ -839,7 +844,7 @@ function hexToHsl(colorHex: string): HslColor {
   return { hue: hueSector * 60, saturation, lightness }
 }
 
-function hslToHex({ hue, saturation, lightness }: HslColor): string {
+export function hslToHex({ hue, saturation, lightness }: HslColor): string {
   const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation
   const channelAt = (offset: number) => {
     const hueStep = (offset + hue / 30) % 12
