@@ -16,83 +16,35 @@ import {
 const COPY = {
   pt: {
     coverKicker: ["Se você gosta disto", "Próxima audição", "Do seu repeat para cá"],
-    defaultSinglePairCoverHeadline: [
-      (referenceArtist: string) => `Se você gosta de ${referenceArtist}, experimente estes discos`,
-      (referenceArtist: string) => `Ouve ${referenceArtist} sem parar? Seu próximo vício está aqui`,
-      (referenceArtist: string) => `Para quem tem ${referenceArtist} no repeat`,
-    ],
-    defaultMultiplePairsCoverHeadline: [
-      (referenceArtists: string) => `Gosta de ${referenceArtists}? Experimente estes discos`,
-      (referenceArtists: string) => `${referenceArtists}: o que ouvir depois`,
-      (referenceArtists: string) => `Se ${referenceArtists} mora na sua playlist, continue por aqui`,
-    ],
-    coverBody: [
-      "Uma ponte entre o que você já ouve e o que você ainda vai amar.",
-      "Partimos do que você conhece para chegar no que você ainda não ouviu.",
-      "Recomendações feitas no ouvido, não no algoritmo.",
-    ],
+    coverHeadline: "SE VOCÊ GOSTA DISTO, OUÇA AQUILO",
+    coverBody: "Uma ponte entre a música que você já ama e os sons que você ainda não descobriu.",
     referenceKicker: ["Se você gosta de", "Você já ama", "Ponto de partida"],
     recommendationKicker: ["Experimente", "Ouça a seguir", "Próximo play"],
     connectionKicker: ["A conexão", "O fio que liga", "Por que funciona"],
     connectionHeadline: ["Por que combinam", "O que eles têm em comum", "Onde os dois se encontram"],
     ctaKicker: ["Sua vez", "Complete a lista", "E aí?"],
-    defaultCtaHeadline: [
-      "Qual disco você colocaria nessa lista?",
-      "Que recomendação faltou aqui?",
-      "Qual desses vai pro seu repeat?",
-    ],
-    ctaBody: ["Salve para ouvir depois.", "Salve e mande para quem precisa ouvir.", "Conta nos comentários."],
-    or: "ou",
-    captionOpening: [
-      "Do que você já ama para o que você ainda vai amar:",
-      "Algumas pontes entre discos que você conhece e outros que deveria conhecer:",
-    ],
-    captionPair: [
-      (referenceTitle: string, referenceArtist: string) => `Se ${referenceTitle}, de ${referenceArtist}, vive no seu repeat:`,
-      (referenceTitle: string, referenceArtist: string) => `Gosta de ${referenceTitle} (${referenceArtist})? Então ouça:`,
-    ],
+    ctaHeadline: "O QUE FICOU FALTANDO?",
+    ctaBody: "Conta nos comentários e salve para ouvir depois.",
+    captionOpening: "Algumas pontes entre discos que você conhece e outros que deveria conhecer:",
+    captionPair: (referenceTitle: string, referenceArtist: string) => `Gosta de ${referenceTitle} (${referenceArtist})? Então ouça:`,
     captionConnection: "Escreva aqui o que liga esses discos",
-    captionQuestion: ["Qual você ouviria primeiro?", "Qual dessas pontes você vai atravessar hoje?", "Já conhecia algum?"],
+    captionQuestion: "Já conhecia algum?",
   },
   en: {
     coverKicker: ["If you like this", "Next listen", "From your repeat to here"],
-    defaultSinglePairCoverHeadline: [
-      (referenceArtist: string) => `If you like ${referenceArtist}, try these records`,
-      (referenceArtist: string) => `Can't stop playing ${referenceArtist}? Your next obsession is here`,
-      (referenceArtist: string) => `For everyone with ${referenceArtist} on repeat`,
-    ],
-    defaultMultiplePairsCoverHeadline: [
-      (referenceArtists: string) => `Into ${referenceArtists}? Try these records`,
-      (referenceArtists: string) => `${referenceArtists}: what to play next`,
-      (referenceArtists: string) => `If ${referenceArtists} lives in your playlist, keep going here`,
-    ],
-    coverBody: [
-      "A bridge between what you already play and what you're about to love.",
-      "We start from what you know and land on what you haven't heard yet.",
-      "Recommendations made by ear, not by algorithm.",
-    ],
+    coverHeadline: "IF YOU LIKE THIS, LISTEN TO THAT",
+    coverBody: "A bridge between the music you already love and the sounds you haven't discovered yet.",
     referenceKicker: ["If you like", "You already love", "Starting point"],
     recommendationKicker: ["Try", "Play next", "Up next"],
     connectionKicker: ["The connection", "The common thread", "Why it works"],
     connectionHeadline: ["Why they fit", "What they share", "Where they meet"],
     ctaKicker: ["Your turn", "Finish the list", "So?"],
-    defaultCtaHeadline: [
-      "Which record would you add to this list?",
-      "What recommendation did we miss?",
-      "Which one is going on repeat?",
-    ],
-    ctaBody: ["Save it for later.", "Save it and send it to someone who needs it.", "Tell us in the comments."],
-    or: "or",
-    captionOpening: [
-      "From what you already love to what you're about to love:",
-      "A few bridges between records you know and records you should:",
-    ],
-    captionPair: [
-      (referenceTitle: string, referenceArtist: string) => `If ${referenceTitle} by ${referenceArtist} lives on repeat for you:`,
-      (referenceTitle: string, referenceArtist: string) => `Like ${referenceTitle} (${referenceArtist})? Then play:`,
-    ],
+    ctaHeadline: "WHAT ARE WE MISSING?",
+    ctaBody: "Tell us in the comments, and save it for later.",
+    captionOpening: "A few bridges between records you know and records you should:",
+    captionPair: (referenceTitle: string, referenceArtist: string) => `Like ${referenceTitle} (${referenceArtist})? Then play:`,
     captionConnection: "Write what connects these records",
-    captionQuestion: ["Which one would you play first?", "Which bridge are you crossing today?", "Did you know any of them?"],
+    captionQuestion: "Did you know any of them?",
   },
 } as const
 
@@ -106,21 +58,40 @@ const RECOMMENDATION_PAIRS = [
 ] as const
 
 const COVER_AND_CTA_SLIDE_COUNT = 2
-const SLIDES_PER_RECOMMENDATION = 2
 
 const PAIR_DISPLAY_SETTING_KEY = "pairDisplay"
 const PAIR_DISPLAYS = ["separate-slides", "same-slide", "from-to"] as const
 type PairDisplay = (typeof PAIR_DISPLAYS)[number]
 
+const CONNECTION_SLIDES_SETTING_KEY = "connectionSlides"
+const CONNECTION_SLIDES_OPTIONS = ["without", "with"] as const
+type ConnectionSlidesOption = (typeof CONNECTION_SLIDES_OPTIONS)[number]
+
 const FROM_TO_WORDS = { from: "From", to: "To" } as const
 
 function readPairDisplay(settings: Record<string, string>): PairDisplay {
   const requestedDisplay = settings[PAIR_DISPLAY_SETTING_KEY]
-  return PAIR_DISPLAYS.find((pairDisplay) => pairDisplay === requestedDisplay) ?? "separate-slides"
+  return PAIR_DISPLAYS.find((pairDisplay) => pairDisplay === requestedDisplay) ?? "from-to"
 }
 
-function slidesPerReference(pairDisplay: PairDisplay): number {
+function readIncludesConnectionSlides(settings: Record<string, string>): boolean {
+  const requestedOption = settings[CONNECTION_SLIDES_SETTING_KEY]
+  const connectionSlidesOption: ConnectionSlidesOption =
+    CONNECTION_SLIDES_OPTIONS.find((option) => option === requestedOption) ?? "without"
+  return connectionSlidesOption === "with"
+}
+
+type CarouselShape = {
+  pairDisplay: PairDisplay
+  includesConnectionSlides: boolean
+}
+
+function slidesPerReference({ pairDisplay }: CarouselShape): number {
   return pairDisplay === "separate-slides" ? 1 : 0
+}
+
+function slidesPerRecommendation({ includesConnectionSlides }: CarouselShape): number {
+  return includesConnectionSlides ? 2 : 1
 }
 
 type RecommendationPair = {
@@ -151,7 +122,7 @@ function buildPairSlots(): TemplateAlbumSlot[] {
       {
         key: pair.recommendationsSlotKey,
         label: "…experimente",
-        description: `Até ${pair.maxRecommendations}. Cada um ganha um slide com as capas e um de conexão. O carrossel inteiro aceita até ${MAX_SLIDES_PER_POST} slides.`,
+        description: `Até ${pair.maxRecommendations}. Cada um ganha um slide com as capas (e um de conexão, se ligado). O carrossel inteiro aceita até ${MAX_SLIDES_PER_POST} slides.`,
         minAlbums,
         maxAlbums: pair.maxRecommendations,
         group,
@@ -160,15 +131,15 @@ function buildPairSlots(): TemplateAlbumSlot[] {
   })
 }
 
-function countCarouselSlides(recommendationPairs: RecommendationPair[], pairDisplay: PairDisplay): number {
+function countCarouselSlides(recommendationPairs: RecommendationPair[], carouselShape: CarouselShape): number {
   return recommendationPairs.reduce(
     (slideCount, pair) =>
-      slideCount + slidesPerReference(pairDisplay) + pair.recommendedAlbums.length * SLIDES_PER_RECOMMENDATION,
+      slideCount + slidesPerReference(carouselShape) + pair.recommendedAlbums.length * slidesPerRecommendation(carouselShape),
     COVER_AND_CTA_SLIDE_COUNT
   )
 }
 
-function readRecommendationPairs(albumsBySlot: Record<string, TemplateAlbum[]>, pairDisplay: PairDisplay): RecommendationPair[] {
+function readRecommendationPairs(albumsBySlot: Record<string, TemplateAlbum[]>, carouselShape: CarouselShape): RecommendationPair[] {
   const recommendationPairs = RECOMMENDATION_PAIRS.flatMap((pair, pairIndex) => {
     const referenceAlbum = albumsBySlot[pair.referenceSlotKey]?.[0]
     const recommendedAlbums = albumsBySlot[pair.recommendationsSlotKey] ?? []
@@ -179,12 +150,13 @@ function readRecommendationPairs(albumsBySlot: Record<string, TemplateAlbum[]>, 
     return [{ referenceAlbum, recommendedAlbums }]
   })
 
-  const slideCount = countCarouselSlides(recommendationPairs, pairDisplay)
+  const slideCount = countCarouselSlides(recommendationPairs, carouselShape)
   if (slideCount > MAX_SLIDES_PER_POST) {
+    const recommendationCost = slidesPerRecommendation(carouselShape) === 1 ? "1 slide" : "2 slides"
     const slideCostExplanation =
-      pairDisplay !== "separate-slides"
-        ? "Cada recomendação usa 2 slides (as capas juntas e a conexão)"
-        : "Cada par usa 1 slide e cada recomendação usa mais 2"
+      carouselShape.pairDisplay === "separate-slides"
+        ? `Cada par usa 1 slide e cada recomendação usa mais ${recommendationCost}`
+        : `Cada recomendação usa ${recommendationCost}`
     throw new Error(
       `Com essas escolhas o carrossel teria ${slideCount} slides, e o limite é ${MAX_SLIDES_PER_POST}. ${slideCostExplanation}: remova algumas recomendações.`
     )
@@ -199,22 +171,31 @@ type PairSlideText = {
   connectionHeadline: string
 }
 
-function buildConnectionSlide(text: PairSlideText): StudioSlide {
-  return createEmptySlide("text", { kicker: text.connectionKicker, headline: text.connectionHeadline, body: "" })
+function buildConnectionSlides(text: PairSlideText, carouselShape: CarouselShape): StudioSlide[] {
+  if (!carouselShape.includesConnectionSlides) return []
+  return [createEmptySlide("text", { kicker: text.connectionKicker, headline: text.connectionHeadline, body: "" })]
 }
 
-function buildSameSlidePairSlides({ referenceAlbum, recommendedAlbums }: RecommendationPair, text: PairSlideText): StudioSlide[] {
+function buildSameSlidePairSlides(
+  { referenceAlbum, recommendedAlbums }: RecommendationPair,
+  text: PairSlideText,
+  carouselShape: CarouselShape
+): StudioSlide[] {
   return recommendedAlbums.flatMap((recommendedAlbum) => [
     createEmptySlide("album-pair", {
       kicker: text.referenceKicker,
       headline: text.recommendationKicker,
       albumIds: [referenceAlbum.id, recommendedAlbum.id],
     }),
-    buildConnectionSlide(text),
+    ...buildConnectionSlides(text, carouselShape),
   ])
 }
 
-function buildFromToPairSlides({ referenceAlbum, recommendedAlbums }: RecommendationPair, text: PairSlideText): StudioSlide[] {
+function buildFromToPairSlides(
+  { referenceAlbum, recommendedAlbums }: RecommendationPair,
+  text: PairSlideText,
+  carouselShape: CarouselShape
+): StudioSlide[] {
   return recommendedAlbums.flatMap((recommendedAlbum) => [
     createEmptySlide("album-pair", {
       kicker: FROM_TO_WORDS.from,
@@ -222,22 +203,15 @@ function buildFromToPairSlides({ referenceAlbum, recommendedAlbums }: Recommenda
       composition: "from-to",
       albumIds: [referenceAlbum.id, recommendedAlbum.id],
     }),
-    buildConnectionSlide(text),
+    ...buildConnectionSlides(text, carouselShape),
   ])
 }
 
-function buildPairSlides(pair: RecommendationPair, pairDisplay: PairDisplay, text: PairSlideText): StudioSlide[] {
-  switch (pairDisplay) {
-    case "separate-slides":
-      return buildSeparatePairSlides(pair, text)
-    case "same-slide":
-      return buildSameSlidePairSlides(pair, text)
-    case "from-to":
-      return buildFromToPairSlides(pair, text)
-  }
-}
-
-function buildSeparatePairSlides({ referenceAlbum, recommendedAlbums }: RecommendationPair, text: PairSlideText): StudioSlide[] {
+function buildSeparatePairSlides(
+  { referenceAlbum, recommendedAlbums }: RecommendationPair,
+  text: PairSlideText,
+  carouselShape: CarouselShape
+): StudioSlide[] {
   return [
     createEmptySlide("album", {
       kicker: text.referenceKicker,
@@ -250,14 +224,20 @@ function buildSeparatePairSlides({ referenceAlbum, recommendedAlbums }: Recommen
         albumIds: [recommendedAlbum.id],
         body: recommendedAlbum.editorialDescription,
       }),
-      buildConnectionSlide(text),
+      ...buildConnectionSlides(text, carouselShape),
     ]),
   ]
 }
 
-function joinWithOr(names: string[], orWord: string): string {
-  if (names.length <= 1) return names[0] ?? ""
-  return `${names.slice(0, -1).join(", ")} ${orWord} ${names.at(-1)}`
+function buildPairSlides(pair: RecommendationPair, text: PairSlideText, carouselShape: CarouselShape): StudioSlide[] {
+  switch (carouselShape.pairDisplay) {
+    case "separate-slides":
+      return buildSeparatePairSlides(pair, text, carouselShape)
+    case "same-slide":
+      return buildSameSlidePairSlides(pair, text, carouselShape)
+    case "from-to":
+      return buildFromToPairSlides(pair, text, carouselShape)
+  }
 }
 
 export const ifYouLikeThisTemplate: StudioTemplate = {
@@ -267,13 +247,13 @@ export const ifYouLikeThisTemplate: StudioTemplate = {
   objective: "Recomendar álbuns com base no gosto musical atual do ouvinte.",
   slideStructure: [
     "Capa com título marcante",
-    "Para cada par: álbum de referência",
-    "Para cada par: álbuns recomendados (ou os dois juntos no mesmo slide)",
-    "Conexão musical entre os discos",
+    "Para cada recomendação: From → To com as duas capas",
+    "Conexão musical entre os discos (opcional)",
     "Chamada final para descoberta",
   ],
   isAvailable: true,
   defaultIdentityKey: "late-night",
+  appendsSeriesNumberToTitle: true,
   albumSlots: buildPairSlots(),
   settingFields: [
     {
@@ -281,13 +261,25 @@ export const ifYouLikeThisTemplate: StudioTemplate = {
       label: "Como mostrar cada par",
       appearsIn: "Slides dos pares",
       description:
-        "Juntos: as duas capas dividem o mesmo slide, em diagonal. From → To: cada capa ganha uma palavra gigante; o lado de cada uma pode ser invertido no slide.",
+        "From → To: cada capa ganha uma palavra gigante; o lado de cada uma pode ser invertido no slide. Juntos: as duas capas dividem o mesmo slide, em diagonal.",
       kind: "select",
-      defaultValue: "separate-slides",
+      defaultValue: "from-to",
       options: [
-        { value: "separate-slides", label: "Um slide para cada álbum" },
-        { value: "same-slide", label: "Referência e recomendação no mesmo slide" },
         { value: "from-to", label: "From → To, com as palavras em destaque" },
+        { value: "same-slide", label: "Referência e recomendação no mesmo slide" },
+        { value: "separate-slides", label: "Um slide para cada álbum" },
+      ],
+    },
+    {
+      key: CONNECTION_SLIDES_SETTING_KEY,
+      label: "Slides de conexão",
+      appearsIn: "Depois de cada recomendação",
+      description: "Um slide de texto para explicar o que liga os dois discos.",
+      kind: "select",
+      defaultValue: "without",
+      options: [
+        { value: "without", label: "Sem slides de conexão" },
+        { value: "with", label: "Com um slide de conexão por recomendação" },
       ],
     },
     ...COMMON_SETTING_FIELDS,
@@ -297,31 +289,21 @@ export const ifYouLikeThisTemplate: StudioTemplate = {
     const pick = createVariantPicker(variantSeed)
     const text = {
       coverKicker: pick(copy.coverKicker),
-      singlePairCoverHeadline: pick(copy.defaultSinglePairCoverHeadline),
-      multiplePairsCoverHeadline: pick(copy.defaultMultiplePairsCoverHeadline),
-      coverBody: pick(copy.coverBody),
       referenceKicker: pick(copy.referenceKicker),
       recommendationKicker: pick(copy.recommendationKicker),
       connectionKicker: pick(copy.connectionKicker),
       connectionHeadline: pick(copy.connectionHeadline),
       ctaKicker: pick(copy.ctaKicker),
-      ctaHeadline: pick(copy.defaultCtaHeadline),
-      ctaBody: pick(copy.ctaBody),
-      captionOpening: pick(copy.captionOpening),
-      captionPair: pick(copy.captionPair),
-      captionQuestion: pick(copy.captionQuestion),
     }
-    const pairDisplay = readPairDisplay(settings)
-    const recommendationPairs = readRecommendationPairs(albumsBySlot, pairDisplay)
+    const carouselShape: CarouselShape = {
+      pairDisplay: readPairDisplay(settings),
+      includesConnectionSlides: readIncludesConnectionSlides(settings),
+    }
+    const recommendationPairs = readRecommendationPairs(albumsBySlot, carouselShape)
     const firstPair = recommendationPairs[0]
     if (!firstPair) throw new Error("Escolha o álbum de referência e pelo menos uma recomendação.")
 
-    const referenceArtists = [...new Set(recommendationPairs.map((pair) => primaryArtistName(pair.referenceAlbum)))]
-    const defaultCoverHeadline =
-      recommendationPairs.length === 1
-        ? text.singlePairCoverHeadline(referenceArtists[0] ?? "")
-        : text.multiplePairsCoverHeadline(joinWithOr(referenceArtists, copy.or))
-    const coverHeadline = settings.theme?.trim() || defaultCoverHeadline
+    const coverHeadline = settings.theme?.trim() || copy.coverHeadline
 
     const coverAlbums =
       recommendationPairs.length === 1
@@ -333,30 +315,30 @@ export const ifYouLikeThisTemplate: StudioTemplate = {
       createEmptySlide("cover", {
         kicker: text.coverKicker,
         headline: coverHeadline,
-        body: text.coverBody,
+        body: copy.coverBody,
         albumIds: coverAlbumIds,
       }),
-      ...recommendationPairs.flatMap((pair) => buildPairSlides(pair, pairDisplay, text)),
+      ...recommendationPairs.flatMap((pair) => buildPairSlides(pair, text, carouselShape)),
       createEmptySlide("cta", {
         kicker: text.ctaKicker,
-        headline: settings.callToAction?.trim() || text.ctaHeadline,
-        body: text.ctaBody,
+        headline: settings.callToAction?.trim() || copy.ctaHeadline,
+        body: copy.ctaBody,
       }),
     ]
 
     const pairCaptionBlocks = recommendationPairs.map(({ referenceAlbum, recommendedAlbums }) =>
       [
-        text.captionPair(referenceAlbum.title, primaryArtistName(referenceAlbum)),
+        copy.captionPair(referenceAlbum.title, primaryArtistName(referenceAlbum)),
         ...recommendedAlbums.map((album) => `→ ${describeAlbumLine(album)}`),
       ].join("\n")
     )
     const allAlbums = recommendationPairs.flatMap((pair) => [pair.referenceAlbum, ...pair.recommendedAlbums])
 
     const caption = [
-      ...(recommendationPairs.length > 1 ? [text.captionOpening] : []),
+      ...(recommendationPairs.length > 1 ? [copy.captionOpening] : []),
       ...pairCaptionBlocks,
       editorPlaceholder(language, COPY.pt.captionConnection, COPY.en.captionConnection),
-      settings.callToAction?.trim() || text.captionQuestion,
+      settings.callToAction?.trim() || copy.captionQuestion,
       buildHashtags(allAlbums, language),
     ].join("\n\n")
 

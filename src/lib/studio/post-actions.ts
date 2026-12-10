@@ -49,10 +49,26 @@ async function findChosenPresetStyles(template: StudioTemplate, formValue: FormD
   return getPostPresetStyles(presetId, template.key)
 }
 
+async function buildPostTitle(template: StudioTemplate, carouselTitle: string): Promise<string> {
+  if (!template.appendsSeriesNumberToTitle) return carouselTitle
+  const existingPostCount = await db.$count(studioPosts, eq(studioPosts.templateKey, template.key))
+  const seriesNumber = String(existingPostCount + 1).padStart(2, "0")
+  return `${carouselTitle} - ${seriesNumber}`
+}
+
 function revalidateStudioPosts(postId?: string) {
   revalidatePath("/studio")
   revalidatePath("/studio/posts")
   if (postId) revalidatePath(`/studio/posts/${postId}`)
+}
+
+// A color picked in the format settings (like the palette of Color Me
+// Discows) wins over the color saved in the preset.
+function keepTemplateBackgrounds(styledSlides: StudioSlide[], templateSlides: StudioSlide[]): StudioSlide[] {
+  return styledSlides.map((styledSlide, slideIndex) => {
+    const templateBackgroundHex = templateSlides[slideIndex]?.customBackgroundHex
+    return templateBackgroundHex ? { ...styledSlide, customBackgroundHex: templateBackgroundHex } : styledSlide
+  })
 }
 
 export async function createPostFromTemplateAction(
@@ -105,10 +121,13 @@ export async function createPostFromTemplateAction(
   } catch (error) {
     return { message: error instanceof Error ? error.message : "Não foi possível montar o carrossel." }
   }
-  const presetStyles = await findChosenPresetStyles(template, formData.get("presetId"))
+  const [presetStyles, postTitle] = await Promise.all([
+    findChosenPresetStyles(template, formData.get("presetId")),
+    buildPostTitle(template, carousel.title),
+  ])
   const identity = resolveChosenIdentity(template, formData.get("visualIdentity"))
   const slides = presetStyles
-    ? applySlideStyles(carousel.slides, presetStyles)
+    ? keepTemplateBackgrounds(applySlideStyles(carousel.slides, presetStyles), carousel.slides)
     : await applyChosenDefaultBackground(
         applyVisualIdentity(carousel.slides, identity, { keepCustomBackgrounds: true }),
         formData.get("backgroundImageId")
@@ -120,7 +139,7 @@ export async function createPostFromTemplateAction(
   const [createdPost] = await db
     .insert(studioPosts)
     .values({
-      title: carousel.title,
+      title: postTitle,
       templateKey: template.key,
       status: "draft",
       language,

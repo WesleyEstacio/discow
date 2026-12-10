@@ -79,6 +79,8 @@ export type StudioTemplate = {
   slideStructure: string[]
   isAvailable: true
   defaultIdentityKey: VisualIdentityKey
+  // Series formats: each new post gets " - 02", " - 03"… after its title.
+  appendsSeriesNumberToTitle?: boolean
   albumSlots: TemplateAlbumSlot[]
   settingFields: TemplateSettingField[]
   buildCarousel: (input: BuildCarouselInput) => CarouselDraft
