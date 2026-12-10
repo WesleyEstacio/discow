@@ -567,6 +567,12 @@ export function SlideInspector({
           automaticHint="Rótulo, números e detalhes"
           resetLabel="Usar a cor do tema"
           onChange={(accentHex) => onChange({ accentHex })}
+          onApplyToAllSlides={() =>
+            onApplyToAllSlides(
+              { accentHex: slide.accentHex },
+              slide.accentHex ? "Cor de destaque aplicada a todos os slides" : "Todos os slides voltaram à cor de destaque do tema"
+            )
+          }
         />
 
         <OverridableColorField
@@ -926,6 +932,24 @@ export function SlideInspector({
                 ))}
               </ToggleGroup>
             </Field>
+            <div className="col-span-2">
+              <OverridableColorField
+                id="slide-progress-color"
+                label="Cor do contador"
+                color={slide.progressHex ?? currentAccentColor}
+                fallbackColor="#e879c9"
+                isOverridden={slide.progressHex !== null}
+                automaticHint="Segue a cor de destaque"
+                resetLabel="Seguir a cor de destaque"
+                onChange={(progressHex) => onChange({ progressHex })}
+                onApplyToAllSlides={() =>
+                  onApplyToAllSlides(
+                    { progressHex: slide.progressHex },
+                    slide.progressHex ? "Cor do contador aplicada a todos os slides" : "O contador voltou a seguir a cor de destaque em todos os slides"
+                  )
+                }
+              />
+            </div>
           </div>
         ) : null}
         <Button
@@ -1017,6 +1041,7 @@ function OverridableColorField({
   automaticHint,
   resetLabel,
   onChange,
+  onApplyToAllSlides,
 }: {
   id: string
   label: string
@@ -1026,11 +1051,12 @@ function OverridableColorField({
   automaticHint: string
   resetLabel: string
   onChange: (hexColor: string | null) => void
+  onApplyToAllSlides?: () => void
 }) {
   return (
     <Field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <input
           id={id}
           type="color"
@@ -1046,6 +1072,12 @@ function OverridableColorField({
         ) : (
           <span className="text-xs text-muted-foreground">{automaticHint}</span>
         )}
+        {onApplyToAllSlides ? (
+          <Button variant="ghost" size="sm" onClick={onApplyToAllSlides}>
+            <CopyCheckIcon data-icon="inline-start" />
+            Usar em todos os slides
+          </Button>
+        ) : null}
       </div>
     </Field>
   )

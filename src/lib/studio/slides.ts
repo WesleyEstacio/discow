@@ -394,6 +394,7 @@ export function pickSlideElementToggles(
   | SlideElementToggle
   | "progressAlignment"
   | "progressSize"
+  | "progressHex"
   | "brandMarkStyle"
   | "kickerPosition"
   | "logoPosition"
@@ -415,6 +416,7 @@ export function pickSlideElementToggles(
     logoColor: slide.logoColor,
     progressAlignment: slide.progressAlignment,
     progressSize: slide.progressSize,
+    progressHex: slide.progressHex,
   }
 }
 
@@ -622,6 +624,7 @@ export const studioSlideSchema = z.object({
   kickerPosition: z.enum(SLIDE_ZONES).default("top"),
   progressAlignment: z.enum(PROGRESS_ALIGNMENTS).default("left"),
   progressSize: z.enum(PROGRESS_SIZES).default("medium"),
+  progressHex: z.string().regex(HEX_COLOR_PATTERN).nullable().default(null),
   fonts: slideFontsSchema.default(DEFAULT_SLIDE_FONTS),
 })
 
@@ -738,6 +741,7 @@ export function createEmptySlide(layout: SlideLayout, overrides: Partial<StudioS
     kickerPosition: "top",
     progressAlignment: "left",
     progressSize: "medium",
+    progressHex: null,
     fonts: { ...DEFAULT_SLIDE_FONTS },
     ...overrides,
   }
