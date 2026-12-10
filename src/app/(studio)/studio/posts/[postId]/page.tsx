@@ -55,6 +55,7 @@ export default async function PostEditorPage({ params }: PostEditorPageProps) {
         coverImageUrl: album.coverImageUrl,
         editorialDescription: album.editorialDescription,
         dominantColorHex: album.dominantColorHex,
+        vibrantColorHex: album.vibrantColorHex,
       }))}
       coverSourcesByAlbumId={Object.fromEntries(albums.map((album) => [album.id, album.coverSource]))}
       initialUploadedImages={uploadedImages}

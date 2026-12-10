@@ -127,6 +127,7 @@ export function PostEditor({
         coverImageUrl: album.coverImageUrl,
         coverSource: coverSourcesByAlbumId[album.id] ?? null,
         dominantColorHex: album.dominantColorHex,
+        vibrantColorHex: album.vibrantColorHex,
       },
     ])
   )

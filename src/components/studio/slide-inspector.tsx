@@ -119,6 +119,7 @@ export type EditorAlbumOption = {
   coverImageUrl: string | null
   editorialDescription: string
   dominantColorHex: string | null
+  vibrantColorHex: string | null
 }
 
 type SlideInspectorProps = {
@@ -618,8 +619,8 @@ export function SlideInspector({
               {slide.pairWordColorMode !== "manual" ? (
                 <FieldDescription>
                   {slide.pairWordColorMode === "each-cover"
-                    ? "Cada palavra usa a cor principal do seu disco."
-                    : "As duas palavras usam a cor do disco mais colorido do par."}{" "}
+                    ? "Cada palavra usa a cor mais viva da capa do seu disco."
+                    : "As duas palavras usam a cor mais viva do disco mais colorido do par."}{" "}
                   Cores escuras ficam mais claras até dar para ler sobre o fundo.
                 </FieldDescription>
               ) : null}
