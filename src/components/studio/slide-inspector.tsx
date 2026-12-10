@@ -13,6 +13,7 @@ import {
   XIcon,
   type LucideIcon,
 } from "lucide-react"
+import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
 import { HighlightableTextarea } from "@/components/studio/highlightable-textarea"
 import { SlideBackgroundImageField } from "@/components/studio/slide-background-image-field"
 import { mixtapeStripeColor } from "@/components/studio/slide-canvas"
@@ -57,6 +58,8 @@ import {
   COVER_GRID_TILTS,
   CTA_RECAP_POSITION_LABELS,
   CTA_RECAP_POSITIONS,
+  CTA_WEBSITE_STYLE_LABELS,
+  CTA_WEBSITE_STYLES,
   CONTENT_POSITIONS,
   HEADLINE_SIZE_LABELS,
   HEADLINE_SIZES,
@@ -590,11 +593,11 @@ export function SlideInspector({
           <OverridableColorField
             id="slide-cta-button-color"
             label="Cor do botão do site"
-            color={slide.ctaButtonHex ?? currentColors.text}
+            color={slide.ctaButtonHex ?? (slide.ctaWebsiteStyle === "model" ? currentColors.text : DISCOWS_BRAND_COLORS.orange)}
             fallbackColor="#f7f5fa"
             isOverridden={slide.ctaButtonHex !== null}
-            automaticHint="Segue a cor do texto"
-            resetLabel="Seguir a cor do texto"
+            automaticHint={slide.ctaWebsiteStyle === "model" ? "Segue a cor do texto" : "Laranja da marca"}
+            resetLabel="Usar a cor automática"
             onChange={(ctaButtonHex) => onChange({ ctaButtonHex })}
           />
         ) : null}
@@ -823,9 +826,23 @@ export function SlideInspector({
               onCheckedChange={(isChecked) => onChange({ showCtaWebsite: isChecked })}
             />
             <FieldLabel htmlFor="slide-showCtaWebsite" className="font-normal">
-              Botão “discows.com →”
+              Endereço do site
             </FieldLabel>
           </Field>
+        ) : null}
+        {slide.layout === "cta" && slide.showCtaWebsite ? (
+          <div className="flex flex-col gap-2 pt-1">
+            <OptionToggleField
+              label="Estilo do site"
+              options={CTA_WEBSITE_STYLES}
+              optionLabels={CTA_WEBSITE_STYLE_LABELS}
+              value={slide.ctaWebsiteStyle}
+              onChange={(ctaWebsiteStyle) => onChange({ ctaWebsiteStyle })}
+            />
+            <FieldDescription>
+              &ldquo;Do modelo&rdquo; mantém o botão de cada composição. Os outros escrevem www.discows.com, e o detalhe laranja segue a cor do botão do site.
+            </FieldDescription>
+          </div>
         ) : null}
         {slide.showBrandMark ? (
           <div className="flex flex-col gap-2 pt-1">
