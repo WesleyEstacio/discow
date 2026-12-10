@@ -62,6 +62,15 @@ function revalidateStudioPosts(postId?: string) {
   if (postId) revalidatePath(`/studio/posts/${postId}`)
 }
 
+// A color picked in the format settings (like the palette of Color Me
+// Discows) wins over the color saved in the preset.
+function keepTemplateBackgrounds(styledSlides: StudioSlide[], templateSlides: StudioSlide[]): StudioSlide[] {
+  return styledSlides.map((styledSlide, slideIndex) => {
+    const templateBackgroundHex = templateSlides[slideIndex]?.customBackgroundHex
+    return templateBackgroundHex ? { ...styledSlide, customBackgroundHex: templateBackgroundHex } : styledSlide
+  })
+}
+
 export async function createPostFromTemplateAction(
   templateKey: string,
   _previousState: CreatePostFormState,
@@ -118,7 +127,7 @@ export async function createPostFromTemplateAction(
   ])
   const identity = resolveChosenIdentity(template, formData.get("visualIdentity"))
   const slides = presetStyles
-    ? applySlideStyles(carousel.slides, presetStyles)
+    ? keepTemplateBackgrounds(applySlideStyles(carousel.slides, presetStyles), carousel.slides)
     : await applyChosenDefaultBackground(
         applyVisualIdentity(carousel.slides, identity, { keepCustomBackgrounds: true }),
         formData.get("backgroundImageId")
