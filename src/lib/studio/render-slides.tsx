@@ -107,6 +107,7 @@ export async function buildRenderableAlbums(albums: StudioAlbum[]): Promise<Reco
         coverImageUrl: coverDataUrls[index] ?? null,
         coverSource: album.coverSource,
         dominantColorHex: album.dominantColorHex,
+        vibrantColorHex: album.vibrantColorHex,
       },
     ])
   )

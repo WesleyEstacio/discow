@@ -14,6 +14,7 @@ export type TemplateAlbum = {
   coverImageUrl: string | null
   coverSource: StudioCoverSource | null
   dominantColorHex: string | null
+  vibrantColorHex: string | null
   genres: string[]
   tags: string[]
   editorialDescription: string

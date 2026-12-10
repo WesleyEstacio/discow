@@ -7,7 +7,7 @@ import { db } from "@/lib/db"
 import { studioAlbums } from "@/lib/db/schema"
 import { requireStudioAdmin } from "@/lib/studio/admin"
 import { externalAlbumPayloadSchema, readStudioAlbumForm } from "@/lib/studio/album-input"
-import { findDominantCoverColor } from "@/lib/studio/cover-color"
+import { findCoverColors } from "@/lib/studio/cover-color"
 
 export type AlbumFormState = {
   errors: Record<string, string[] | undefined>
@@ -41,7 +41,7 @@ export async function saveExternalAlbumAction(formData: FormData): Promise<void>
   if (!parsedPayload.success) throw new Error("Dados do álbum inválidos")
 
   const album = parsedPayload.data
-  const dominantColorHex = await findDominantCoverColor(album.coverImageUrl)
+  const coverColors = await findCoverColors(album.coverImageUrl)
 
   await db
     .insert(studioAlbums)
@@ -51,7 +51,7 @@ export async function saveExternalAlbumAction(formData: FormData): Promise<void>
       releaseYear: album.releaseYear,
       coverImageUrl: album.coverImageUrl,
       coverSource: album.coverSource,
-      dominantColorHex,
+      ...coverColors,
       genres: album.genres,
       spotifyUrl: album.spotifyUrl,
       externalSource: album.source,
@@ -82,7 +82,7 @@ export async function createManualAlbumAction(
     .values({
       ...values,
       coverSource: values.coverImageUrl ? (values.coverSource ?? "custom") : null,
-      dominantColorHex: await findDominantCoverColor(values.coverImageUrl),
+      ...(await findCoverColors(values.coverImageUrl)),
       externalSource: "manual",
       externalId: null,
     })
@@ -105,7 +105,11 @@ export async function updateAlbumAction(
   }
 
   const [currentAlbum] = await db
-    .select({ coverImageUrl: studioAlbums.coverImageUrl, dominantColorHex: studioAlbums.dominantColorHex })
+    .select({
+      coverImageUrl: studioAlbums.coverImageUrl,
+      dominantColorHex: studioAlbums.dominantColorHex,
+      vibrantColorHex: studioAlbums.vibrantColorHex,
+    })
     .from(studioAlbums)
     .where(eq(studioAlbums.id, albumId))
     .limit(1)
@@ -119,9 +123,9 @@ export async function updateAlbumAction(
     .set({
       ...values,
       coverSource: values.coverImageUrl ? (values.coverSource ?? "custom") : null,
-      dominantColorHex: coverChanged
-        ? await findDominantCoverColor(values.coverImageUrl)
-        : currentAlbum.dominantColorHex,
+      ...(coverChanged
+        ? await findCoverColors(values.coverImageUrl)
+        : { dominantColorHex: currentAlbum.dominantColorHex, vibrantColorHex: currentAlbum.vibrantColorHex }),
       updatedAt: new Date(),
     })
     .where(eq(studioAlbums.id, albumId))

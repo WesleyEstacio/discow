@@ -287,6 +287,7 @@ export const studioAlbums = pgTable(
     coverImageUrl: text("cover_image_url"),
     coverSource: text("cover_source").$type<StudioCoverSource>(),
     dominantColorHex: text("dominant_color_hex"),
+    vibrantColorHex: text("vibrant_color_hex"),
     genres: text("genres").array().notNull().default([]),
     tags: text("tags").array().notNull().default([]),
     editorialDescription: text("editorial_description").notNull().default(""),

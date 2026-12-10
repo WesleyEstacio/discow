@@ -72,6 +72,7 @@ export default async function CreateFromTemplatePage({ params }: CreateFromTempl
             releaseYear: album.releaseYear,
             coverImageUrl: album.coverImageUrl,
             dominantColorHex: album.dominantColorHex,
+            vibrantColorHex: album.vibrantColorHex,
             genres: album.genres,
             tags: album.tags,
           }))}

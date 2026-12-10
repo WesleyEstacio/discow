@@ -69,6 +69,7 @@ export type SlideCanvasAlbum = {
   coverImageUrl: string | null
   coverSource: StudioCoverSource | null
   dominantColorHex: string | null
+  vibrantColorHex: string | null
 }
 
 // "css": the live preview applies filter and blur with CSS.
@@ -2896,6 +2897,10 @@ function AlbumPairFromToRow({
   )
 }
 
+function coverColorForPairWords(album: SlideCanvasAlbum | undefined): string | null {
+  return album?.vibrantColorHex ?? album?.dominantColorHex ?? null
+}
+
 function AlbumPairFromToBody({
   slide,
   slideAlbums,
@@ -2914,7 +2919,7 @@ function AlbumPairFromToBody({
   const rowGap = hasBody ? 48 : 56
   const { firstWordHex, secondWordHex } = resolvePairWordColors(
     slide,
-    [slideAlbums[0]?.dominantColorHex ?? null, slideAlbums[1]?.dominantColorHex ?? null],
+    [coverColorForPairWords(slideAlbums[0]), coverColorForPairWords(slideAlbums[1])],
     colors
   )
 

@@ -1,0 +1,1 @@
+ALTER TABLE "studio_album" ADD COLUMN "vibrant_color_hex" text;
