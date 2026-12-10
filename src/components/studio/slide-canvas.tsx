@@ -740,7 +740,15 @@ function SlideFooter({
     return <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", height: FOOTER_HEIGHT }}>{note}</div>
   }
 
-  const progress = <SlideProgress slideNumber={slideNumber} slideCount={slideCount} colors={colors} scale={PROGRESS_SIZE_SCALE[slide.progressSize]} />
+  const progress = (
+    <SlideProgress
+      slideNumber={slideNumber}
+      slideCount={slideCount}
+      colors={colors}
+      activeSegmentColor={slide.progressHex ?? colors.accent}
+      scale={PROGRESS_SIZE_SCALE[slide.progressSize]}
+    />
+  )
   const rowHeight = Math.max(FOOTER_HEIGHT, Math.round(FOOTER_HEIGHT * PROGRESS_SIZE_SCALE[slide.progressSize]))
 
   if (slide.progressAlignment === "center") {
@@ -765,11 +773,13 @@ function SlideProgress({
   slideNumber,
   slideCount,
   colors,
+  activeSegmentColor,
   scale,
 }: {
   slideNumber: number
   slideCount: number
   colors: SlideColors
+  activeSegmentColor: string
   scale: number
 }) {
   // The bar keeps its width so a large counter still leaves room for the footer note.
@@ -789,7 +799,7 @@ function SlideProgress({
               height: segmentHeight,
               borderRadius: segmentHeight / 2,
               marginRight: index === slideCount - 1 ? 0 : segmentGap,
-              backgroundColor: index + 1 === slideNumber ? colors.accent : colors.mutedText,
+              backgroundColor: index + 1 === slideNumber ? activeSegmentColor : colors.mutedText,
               opacity: index + 1 === slideNumber ? 1 : 0.35,
             }}
           />
