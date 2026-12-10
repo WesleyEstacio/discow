@@ -36,6 +36,7 @@ import {
   resolveLogoAlignment,
   resolveLogoColors,
   resolveLogoZone,
+  resolvePairWordColors,
   resolveSecondaryBackgroundColor,
   snoutPatternColor,
   resolveSlideColors,
@@ -2911,6 +2912,11 @@ function AlbumPairFromToBody({
   const hasBody = slide.body.trim().length > 0
   const coverSize = hasBody ? 400 : 460
   const rowGap = hasBody ? 48 : 56
+  const { firstWordHex, secondWordHex } = resolvePairWordColors(
+    slide,
+    [slideAlbums[0]?.dominantColorHex ?? null, slideAlbums[1]?.dominantColorHex ?? null],
+    colors
+  )
 
   return (
     <div style={{ display: "flex", flexDirection: "column", width: CONTENT_WIDTH }}>
@@ -2919,7 +2925,7 @@ function AlbumPairFromToBody({
         album={slideAlbums[0]}
         word={slide.kicker}
         wordFontFamily={typography.kicker}
-        wordColor={slide.firstPairWordHex ?? colors.text}
+        wordColor={firstWordHex}
         colors={colors}
         coverSize={coverSize}
         coverIsOnRight={firstCoverIsOnRight}
@@ -2930,7 +2936,7 @@ function AlbumPairFromToBody({
         album={slideAlbums[1]}
         word={slide.headline}
         wordFontFamily={typography.headline}
-        wordColor={slide.secondPairWordHex ?? colors.accent}
+        wordColor={secondWordHex}
         colors={colors}
         coverSize={coverSize}
         coverIsOnRight={!firstCoverIsOnRight}

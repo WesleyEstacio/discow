@@ -164,6 +164,7 @@ export function PostEditor({
       firstPairWordHex: selectedSlide.firstPairWordHex,
       secondPairWordHex: selectedSlide.secondPairWordHex,
       showPairWordShadow: selectedSlide.showPairWordShadow,
+      pairWordColorMode: selectedSlide.pairWordColorMode,
       typeStyle: selectedSlide.typeStyle,
       kickerStyle: selectedSlide.kickerStyle,
       albumCoverRadius: selectedSlide.albumCoverRadius,
