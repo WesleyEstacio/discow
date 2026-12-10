@@ -183,6 +183,13 @@
       "when": 1796237303806,
       "tag": "0025_sign_out_non_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796901464444,
+      "tag": "0026_add_studio_album_vibrant_color",
+      "breakpoints": true
     }
   ]
 }
