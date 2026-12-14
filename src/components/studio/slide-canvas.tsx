@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import type { StudioCoverSource } from "@/lib/db/schema"
 import { DISCOWS_BRAND_COLORS } from "@/components/brand/brand-colors"
-import { DiscowsSnout } from "@/components/brand/discows-snout"
+import { DiscowsSnout, SNOUT_VIEWBOX, snoutShapeOnSolidBackground } from "@/components/brand/discows-snout"
 import { DiscowsInstagramBadge } from "@/components/brand/discows-symbol"
 import { DiscowsWordmark } from "@/components/brand/discows-wordmark"
 import { GiantSnoutBackground, SnoutPatternBackground } from "@/components/studio/snout-background"
@@ -11,6 +11,7 @@ import {
   BLURRED_COVERS_BLUR_RADIUS,
   resolveBlurredCoverAlbumIds,
 } from "@/lib/studio/blurred-covers"
+import { PANORAMA_VINYL, panoramaSlideColors, panoramaSlideGradient, panoramaWavePath } from "@/lib/studio/color-panorama"
 import { arrangeCoverEcho, resolveCoverEchoAlbumId, textPositionAroundCoverEcho } from "@/lib/studio/cover-echo"
 import {
   resolveFontFamily,
@@ -184,7 +185,8 @@ export function SlideCanvas({
   backgroundEffectsMode,
 }: SlideCanvasProps) {
   const typography = resolveSlideTypography(slide, fontTarget)
-  const colors = resolveSlideColors(slide)
+  const themeColors = resolveSlideColors(slide)
+  const colors = slide.backgroundStyle === "panorama" ? panoramaSlideColors(themeColors.background, { slideNumber, slideCount }) : themeColors
   const slideAlbums = slide.albumIds.map((albumId) => albumsById[albumId])
   const isCentered = slide.textAlign === "center"
   const contentPosition = resolveContentPosition(slide)
@@ -251,6 +253,8 @@ export function SlideCanvas({
           colors={colors}
           textPosition={contentPosition}
         />
+      ) : slide.backgroundStyle === "panorama" ? (
+        <PanoramaLayer themeHex={themeColors.background} slideNumber={slideNumber} slideCount={slideCount} />
       ) : (
         <BackgroundDecoration slide={slide} colors={colors} />
       )}
@@ -265,6 +269,7 @@ export function SlideCanvas({
       {slide.giantSnoutOverlay !== "none" ? (
         <GiantSnoutOverlayLayer look={GIANT_SNOUT_OVERLAY_LOOKS[slide.giantSnoutOverlay]} slideBackground={colors.background} />
       ) : null}
+      <FullSlideComposition slide={slide} slideAlbums={slideAlbums} slideNumber={slideNumber} colors={colors} typography={typography} />
 
       <div
         style={{
@@ -980,6 +985,7 @@ function SlideBody({
   albumPlayback,
 }: SlideBodyProps & { albumPlayback: AlbumPlayback | null }) {
   const composition = resolveSlideComposition(slide)
+  if (isFullSlideComposition(composition)) return <div style={{ display: "flex" }} />
 
   switch (slide.layout) {
     case "cover":
@@ -4021,5 +4027,299 @@ function CoverTilesList({ slide, slideAlbums, colors, typography }: { slide: Stu
         ))}
       </div>
     </div>
+  )
+}
+
+const FULL_SLIDE_COMPOSITIONS: readonly SlideComposition[] = ["color-fan", "panorama", "vinyl-record"]
+
+// These compositions put covers and text at fixed spots of the whole slide,
+// so a panorama lines them up from one slide to the next. They are drawn on
+// their own layer instead of inside the padded text column.
+function isFullSlideComposition(composition: SlideComposition): boolean {
+  return FULL_SLIDE_COMPOSITIONS.includes(composition)
+}
+
+// Text sits just above the footer, whatever its length.
+const FULL_SLIDE_TEXT_BOTTOM = PAGE_PADDING + FOOTER_HEIGHT + 56
+const PANORAMA_WAVE_COLOR = "rgba(255, 255, 255, 0.7)"
+
+function PanoramaLayer({ themeHex, slideNumber, slideCount }: { themeHex: string; slideNumber: number; slideCount: number }) {
+  const wavePath = panoramaWavePath({ slideNumber, slideCount })
+  return (
+    <div style={fullSlideLayer({ backgroundImage: panoramaSlideGradient(themeHex, { slideNumber, slideCount }) })}>
+      {wavePath ? (
+        <svg width={SLIDE_WIDTH} height={SLIDE_HEIGHT} viewBox={`0 0 ${SLIDE_WIDTH} ${SLIDE_HEIGHT}`}>
+          <path d={wavePath} fill="none" stroke={PANORAMA_WAVE_COLOR} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : null}
+    </div>
+  )
+}
+
+type FullSlideCompositionProps = {
+  slide: StudioSlide
+  slideAlbums: (SlideCanvasAlbum | undefined)[]
+  slideNumber: number
+  colors: SlideColors
+  typography: SlideTypography
+}
+
+function FullSlideComposition({ slide, slideAlbums, slideNumber, colors, typography }: FullSlideCompositionProps) {
+  const composition = resolveSlideComposition(slide)
+  if (!isFullSlideComposition(composition)) return null
+
+  return (
+    <div style={fullSlideLayer({})}>
+      {composition === "color-fan" ? <ColorFanCover slide={slide} albums={slideAlbums} colors={colors} typography={typography} /> : null}
+      {composition === "panorama" ? (
+        <PanoramaAlbum slide={slide} album={slideAlbums[0]} slideNumber={slideNumber} colors={colors} typography={typography} />
+      ) : null}
+      {composition === "vinyl-record" ? <VinylRecordCta slide={slide} colors={colors} typography={typography} /> : null}
+    </div>
+  )
+}
+
+const COLOR_FAN_PIVOT = { x: SLIDE_WIDTH / 2, y: 844 }
+const COLOR_FAN_COVER_SIZE = 340
+const COLOR_FAN_PIVOT_TO_COVER_CENTER = 374
+const COLOR_FAN_SPREAD_DEGREES = 60
+const COLOR_FAN_MAX_STEP_DEGREES = 14
+const COLOR_FAN_SHADOW_OFFSET = 18
+const COLOR_FAN_SHADOW_BLUR = 16
+const COLOR_FAN_SHADOW_COLOR = "rgba(0, 0, 0, 0.34)"
+const COLOR_FAN_SHADOW_FILTER_ID = "color-fan-cover-shadow"
+
+function colorFanAngles(coverCount: number): number[] {
+  if (coverCount < 2) return [0]
+  const angleStep = Math.min(COLOR_FAN_MAX_STEP_DEGREES, COLOR_FAN_SPREAD_DEGREES / (coverCount - 1))
+  const middleIndex = (coverCount - 1) / 2
+  return Array.from({ length: coverCount }, (_, index) => (index - middleIndex) * angleStep)
+}
+
+function colorFanHeadlineSize(headline: string): number {
+  if (headline.length <= 18) return 150
+  if (headline.length <= 32) return 116
+  return 92
+}
+
+// The covers open like records held in one hand, all turning around one
+// point below them. Each cover is placed by hand and rotated on its own
+// center: Satori ignores transform-origin and draws no box-shadow on rotated
+// boxes, so each cover gets a blurred SVG shadow right under it, which also
+// darkens the cover it overlaps.
+function ColorFanCover({
+  slide,
+  albums,
+  colors,
+  typography,
+}: {
+  slide: StudioSlide
+  albums: (SlideCanvasAlbum | undefined)[]
+  colors: SlideColors
+  typography: SlideTypography
+}) {
+  const fannedCovers = colorFanAngles(albums.length).map((angleDegrees, index) => {
+    const coverCenter = rotatePoint(0, -COLOR_FAN_PIVOT_TO_COVER_CENTER, (angleDegrees * Math.PI) / 180)
+    return {
+      album: albums[index],
+      angleDegrees,
+      left: COLOR_FAN_PIVOT.x + coverCenter.x - COLOR_FAN_COVER_SIZE / 2,
+      top: COLOR_FAN_PIVOT.y + coverCenter.y - COLOR_FAN_COVER_SIZE / 2,
+    }
+  })
+
+  return (
+    <>
+      {albums.length > 0
+        ? fannedCovers.flatMap(({ album, angleDegrees, left, top }, index) => [
+            <svg
+              key={`shadow-${index}`}
+              width={SLIDE_WIDTH}
+              height={SLIDE_HEIGHT}
+              viewBox={`0 0 ${SLIDE_WIDTH} ${SLIDE_HEIGHT}`}
+              style={{ position: "absolute", left: 0, top: 0 }}
+            >
+              <defs>
+                <filter id={COLOR_FAN_SHADOW_FILTER_ID} x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation={COLOR_FAN_SHADOW_BLUR} />
+                </filter>
+              </defs>
+              <rect
+                x={left}
+                y={top + COLOR_FAN_SHADOW_OFFSET}
+                width={COLOR_FAN_COVER_SIZE}
+                height={COLOR_FAN_COVER_SIZE}
+                fill={COLOR_FAN_SHADOW_COLOR}
+                filter={`url(#${COLOR_FAN_SHADOW_FILTER_ID})`}
+                transform={`rotate(${angleDegrees} ${left + COLOR_FAN_COVER_SIZE / 2} ${top + COLOR_FAN_SHADOW_OFFSET + COLOR_FAN_COVER_SIZE / 2})`}
+              />
+            </svg>,
+            <CoverArt
+              key={`cover-${index}`}
+              album={album}
+              size={COLOR_FAN_COVER_SIZE}
+              colors={colors}
+              cornerRadiusPercent={slide.albumCoverRadius}
+              hasShadow={false}
+              style={{ position: "absolute", left, top, transform: `rotate(${angleDegrees}deg)` }}
+            />,
+          ])
+        : null}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          position: "absolute",
+          left: PAGE_PADDING,
+          bottom: FULL_SLIDE_TEXT_BOTTOM,
+          width: CONTENT_WIDTH,
+        }}
+      >
+        <Headline slide={slide} typography={typography} baseSize={colorFanHeadlineSize(slide.headline)} lineHeight={0.92}>
+          {slide.headline}
+        </Headline>
+        <BodyText
+          text={slide.body}
+          typography={typography}
+          alignment="left"
+          style={{ fontSize: 34, lineHeight: 1.3, marginTop: 24, color: colors.mutedText }}
+        />
+      </div>
+    </>
+  )
+}
+
+const PANORAMA_COVER_SIZE = 660
+const PANORAMA_COVER_LEFT = (SLIDE_WIDTH - PANORAMA_COVER_SIZE) / 2
+// Covers step up and down from one slide to the next, riding the wave.
+const PANORAMA_COVER_TOP_ON_EVEN_SLIDES = 230
+const PANORAMA_COVER_TOP_ON_ODD_SLIDES = 330
+const PANORAMA_LONG_TITLE_LENGTH = 34
+
+function PanoramaAlbum({
+  slide,
+  album,
+  slideNumber,
+  colors,
+  typography,
+}: {
+  slide: StudioSlide
+  album: SlideCanvasAlbum | undefined
+  slideNumber: number
+  colors: SlideColors
+  typography: SlideTypography
+}) {
+  const coverTop = slideNumber % 2 === 0 ? PANORAMA_COVER_TOP_ON_EVEN_SLIDES : PANORAMA_COVER_TOP_ON_ODD_SLIDES
+  const title = slide.headline || album?.title || ""
+  const byline = album ? [album.artistNames.join(", "), album.releaseYear].filter(Boolean).join(", ") : ""
+
+  return (
+    <>
+      <CoverArt
+        album={album}
+        size={PANORAMA_COVER_SIZE}
+        colors={colors}
+        cornerRadiusPercent={slide.albumCoverRadius}
+        style={{ position: "absolute", left: PANORAMA_COVER_LEFT, top: coverTop }}
+      />
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          position: "absolute",
+          left: PANORAMA_COVER_LEFT,
+          top: coverTop + PANORAMA_COVER_SIZE + 40,
+          width: PANORAMA_COVER_SIZE,
+        }}
+      >
+        <Headline slide={slide} typography={typography} baseSize={title.length > PANORAMA_LONG_TITLE_LENGTH ? 46 : 56} lineHeight={1.04}>
+          {title}
+        </Headline>
+        <BodyText text={byline} typography={typography} alignment="left" style={{ fontSize: 30, marginTop: 12, color: colors.mutedText }} />
+      </div>
+    </>
+  )
+}
+
+const VINYL_RECORD_COLOR = DISCOWS_BRAND_COLORS.ink
+const VINYL_RIM_COLOR = "#050505"
+const VINYL_GROOVE_COLOR = "#1b1b1b"
+const VINYL_GROOVE_SPACING = 6
+const VINYL_LABEL_RADIUS = 145
+const VINYL_LABEL_SNOUT_WIDTH = 150
+const VINYL_SHEEN_GRADIENT_ID = "vinyl-record-sheen"
+
+// Native SVG elements only: Satori drops nested React components inside an <svg>.
+function VinylRecordCta({ slide, colors, typography }: { slide: StudioSlide; colors: SlideColors; typography: SlideTypography }) {
+  const { centerX, centerY, radius } = PANORAMA_VINYL
+  const diameter = radius * 2
+  const grooveRadii = Array.from(
+    { length: Math.floor((radius - 18 - (VINYL_LABEL_RADIUS + 16)) / VINYL_GROOVE_SPACING) + 1 },
+    (_, index) => VINYL_LABEL_RADIUS + 16 + index * VINYL_GROOVE_SPACING
+  )
+  const snoutScale = VINYL_LABEL_SNOUT_WIDTH / SNOUT_VIEWBOX.width
+  const snoutHeight = SNOUT_VIEWBOX.height * snoutScale
+  const labelColor = slide.ctaButtonHex ?? DISCOWS_BRAND_COLORS.orange
+
+  return (
+    <>
+      <div
+        style={{
+          display: "flex",
+          position: "absolute",
+          left: centerX - radius,
+          top: centerY - radius,
+          width: diameter,
+          height: diameter,
+          borderRadius: radius,
+          boxShadow: "0 50px 90px rgba(0, 0, 0, 0.55)",
+        }}
+      >
+        <svg width={diameter} height={diameter} viewBox={`0 0 ${diameter} ${diameter}`}>
+          <circle cx={radius} cy={radius} r={radius} fill={VINYL_RECORD_COLOR} />
+          <circle cx={radius} cy={radius} r={radius - 5} fill="none" stroke={VINYL_RIM_COLOR} strokeWidth={10} />
+          {grooveRadii.map((grooveRadius) => (
+            <circle key={grooveRadius} cx={radius} cy={radius} r={grooveRadius} fill="none" stroke={VINYL_GROOVE_COLOR} strokeWidth={2} />
+          ))}
+          <defs>
+            <linearGradient id={VINYL_SHEEN_GRADIENT_ID} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0.3" stopColor="#ffffff" stopOpacity={0} />
+              <stop offset="0.45" stopColor="#ffffff" stopOpacity={0.09} />
+              <stop offset="0.55" stopColor="#ffffff" stopOpacity={0.02} />
+              <stop offset="0.68" stopColor="#ffffff" stopOpacity={0.07} />
+              <stop offset="0.8" stopColor="#ffffff" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <circle cx={radius} cy={radius} r={radius - 10} fill={`url(#${VINYL_SHEEN_GRADIENT_ID})`} />
+          <circle cx={radius} cy={radius} r={VINYL_LABEL_RADIUS} fill={labelColor} />
+          {snoutShapeOnSolidBackground({
+            key: "label-snout",
+            transform: `translate(${radius - VINYL_LABEL_SNOUT_WIDTH / 2} ${radius - snoutHeight / 2}) scale(${snoutScale})`,
+            snoutColor: DISCOWS_BRAND_COLORS.ink,
+            backgroundColor: labelColor,
+          })}
+        </svg>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          position: "absolute",
+          left: PAGE_PADDING,
+          bottom: FULL_SLIDE_TEXT_BOTTOM,
+          width: 780,
+        }}
+      >
+        <Headline slide={slide} typography={typography} baseSize={72} lineHeight={0.98}>
+          {slide.headline}
+        </Headline>
+        <BodyText text={slide.body} typography={typography} alignment="left" style={{ fontSize: 30, lineHeight: 1.3, marginTop: 18, color: colors.mutedText }} />
+        {slide.showCtaWebsite ? (
+          <div style={{ display: "flex", marginTop: 12, fontSize: 34, fontWeight: 700, color: labelColor, fontFamily: typography.headline }}>
+            {CTA_WEBSITE_ADDRESS}
+          </div>
+        ) : null}
+      </div>
+    </>
   )
 }

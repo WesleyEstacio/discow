@@ -1,4 +1,5 @@
 import { albumsForEveryFeelingTemplate } from "@/lib/studio/templates/albums-for-every-feeling"
+import { colorMeDiscowsPanoramaTemplate } from "@/lib/studio/templates/color-me-discows-panorama"
 import { ifYouLikeThisTemplate } from "@/lib/studio/templates/if-you-like-this"
 import { thisOrThatTemplate } from "@/lib/studio/templates/this-or-that"
 import type { PlannedStudioTemplate, StudioTemplate } from "@/lib/studio/templates/types"
@@ -9,6 +10,7 @@ export const STUDIO_TEMPLATES: StudioTemplate[] = [
   ifYouLikeThisTemplate,
   albumsForEveryFeelingTemplate,
   thisOrThatTemplate,
+  colorMeDiscowsPanoramaTemplate,
 ]
 
 export const PLANNED_STUDIO_TEMPLATES: PlannedStudioTemplate[] = []
