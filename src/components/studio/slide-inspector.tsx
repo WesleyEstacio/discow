@@ -194,6 +194,7 @@ export function SlideInspector({
   const maxAlbums = MAX_ALBUMS_BY_LAYOUT[slide.layout]
   const currentColors = resolveSlideColors(slide)
   const currentAccentColor = currentColors.accent
+  const currentProgressColor = slide.progressHex ?? currentAccentColor
   const availableCompositions: readonly SlideComposition[] = SLIDE_COMPOSITIONS_BY_LAYOUT[slide.layout]
   const usesGiantPairWords = slide.layout === "album-pair" && isTextDrivenComposition(resolveSlideComposition(slide))
   const showsCtaCovers = slide.layout === "cta" && resolveSlideComposition(slide) !== "minimal"
@@ -571,10 +572,7 @@ export function SlideInspector({
           resetLabel="Usar a cor do tema"
           onChange={(accentHex) => onChange({ accentHex })}
           onApplyToAllSlides={() =>
-            onApplyToAllSlides(
-              { accentHex: slide.accentHex },
-              slide.accentHex ? "Cor de destaque aplicada a todos os slides" : "Todos os slides voltaram à cor de destaque do tema"
-            )
+            onApplyToAllSlides({ accentHex: currentAccentColor }, "Cor de destaque aplicada a todos os slides")
           }
         />
 
@@ -953,17 +951,14 @@ export function SlideInspector({
               <OverridableColorField
                 id="slide-progress-color"
                 label="Cor do contador"
-                color={slide.progressHex ?? currentAccentColor}
+                color={currentProgressColor}
                 fallbackColor="#e879c9"
                 isOverridden={slide.progressHex !== null}
                 automaticHint="Segue a cor de destaque"
                 resetLabel="Seguir a cor de destaque"
                 onChange={(progressHex) => onChange({ progressHex })}
                 onApplyToAllSlides={() =>
-                  onApplyToAllSlides(
-                    { progressHex: slide.progressHex },
-                    slide.progressHex ? "Cor do contador aplicada a todos os slides" : "O contador voltou a seguir a cor de destaque em todos os slides"
-                  )
+                  onApplyToAllSlides({ progressHex: currentProgressColor }, "Cor do contador aplicada a todos os slides")
                 }
               />
             </div>
@@ -974,7 +969,10 @@ export function SlideInspector({
           size="sm"
           className="w-fit"
           onClick={() =>
-            onApplyToAllSlides(pickSlideElementToggles(slide), "Elementos aplicados a todos os slides")
+            onApplyToAllSlides(
+              { ...pickSlideElementToggles(slide), progressHex: currentProgressColor },
+              "Elementos aplicados a todos os slides"
+            )
           }
         >
           <CopyCheckIcon data-icon="inline-start" />
