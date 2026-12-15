@@ -84,19 +84,11 @@ type SuggestionNotice = { slotKey: string; isError: boolean; text: string }
 
 function describeSuggestion(result: Extract<ColorMeSuggestionActionResult, { success: true }>, expectedAlbumCount: number): string {
   const foundCount = result.suggestedAlbumIds.length
-  const countText =
-    foundCount === 0
-      ? "Não achei outras capas dessa cor."
-      : foundCount < expectedAlbumCount
-        ? `Achei só ${foundCount} ${foundCount === 1 ? "capa" : "capas"} dessa cor. Complete o resto à mão.`
-        : `${foundCount} discos sugeridos a partir da capa. Revise e troque o que quiser.`
-  const sourceText =
-    result.geminiStatus === "used"
-      ? ""
-      : result.geminiStatus === "not-configured"
-        ? " As sugestões vieram só da biblioteca: o Gemini ainda não está configurado."
-        : " O Gemini não respondeu, então as sugestões vieram só da biblioteca."
-  return countText + sourceText
+  if (foundCount === 0) return "Não achei discos novos com capa dessa cor. Tente de novo ou comece por outra capa."
+  if (foundCount < expectedAlbumCount) {
+    return `Achei só ${foundCount} ${foundCount === 1 ? "disco novo" : "discos novos"} dessa cor e já ${foundCount === 1 ? "adicionei" : "adicionei todos"} à biblioteca. Peça de novo para buscar mais.`
+  }
+  return `${foundCount} discos novos sugeridos e adicionados à biblioteca. Revise e troque o que quiser.`
 }
 
 function matchesAlbumFilter(album: CreatePostAlbumOption, filterText: string): boolean {
@@ -145,7 +137,7 @@ export function CreatePostForm({ template, albums, formatPreview, defaultBackgro
       setSettingValues((currentValues) => ({
         ...currentValues,
         [suggestionSettings.paletteSettingKey]: result.paletteHex,
-        ...(result.colorNames ? { [suggestionSettings.colorNameSettingKey]: result.colorNames[language] } : {}),
+        [suggestionSettings.colorNameSettingKey]: result.colorNames[language],
       }))
       setSuggestionNotice({ slotKey: slot.key, isError: false, text: describeSuggestion(result, albumCount - 1) })
     })
@@ -205,10 +197,10 @@ export function CreatePostForm({ template, albums, formatPreview, defaultBackgro
                 onClick={() => completeSlotWithSameColor(slot, suggestionSettings)}
               >
                 <SparklesIcon data-icon="inline-start" className={cn(isSuggestingAlbums && "motion-safe:animate-pulse")} />
-                {isSuggestingAlbums ? "Procurando capas, pode levar meio minuto…" : "Completar com a mesma cor"}
+                {isSuggestingAlbums ? "Procurando discos novos, pode levar até um minuto…" : "Completar com a mesma cor"}
               </Button>
               <p role="status" className={cn("text-sm", slotNotice?.isError ? "text-destructive" : "text-muted-foreground")}>
-                {slotNotice?.text ?? (hasSeedAlbum ? "Usa o primeiro disco marcado e a cor da capa dele. Se a cor sair errada, ajuste a cor da paleta e peça de novo." : "Marque o primeiro disco para liberar a sugestão.")}
+                {slotNotice?.text ?? (hasSeedAlbum ? "Busca discos novos, fora da biblioteca, com a cor da capa do primeiro disco marcado. Se a cor sair errada, ajuste a cor da paleta e peça de novo." : "Marque o primeiro disco para liberar a sugestão.")}
               </p>
             </div>
           ) : null
