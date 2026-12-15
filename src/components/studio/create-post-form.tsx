@@ -1,8 +1,8 @@
 "use client"
 
-import { useActionState, useState, type ReactNode } from "react"
+import { useActionState, useState, useTransition, type ReactNode } from "react"
 import Link from "next/link"
-import { ArrowRightIcon, PlusIcon, SearchIcon, ShuffleIcon, XIcon } from "lucide-react"
+import { ArrowRightIcon, PlusIcon, SearchIcon, ShuffleIcon, SparklesIcon, XIcon } from "lucide-react"
 import { FormSubmitButton } from "@/components/studio/form-submit-button"
 import { IdentitySwatches } from "@/components/studio/identity-swatches"
 import { StudioCoverImage } from "@/components/studio/studio-cover-image"
@@ -14,11 +14,17 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { colorDistance } from "@/lib/studio/color-distance"
+import { suggestColorMeAlbumsAction, type ColorMeSuggestionActionResult } from "@/lib/studio/album-suggestion-actions"
 import type { StudioImageSummary } from "@/lib/studio/background-images"
 import type { CreatePostFormState } from "@/lib/studio/post-actions"
 import { POST_LANGUAGE_LABELS, POST_LANGUAGES, type PostLanguage } from "@/lib/studio/post-status"
 import { studioImageUrl } from "@/lib/studio/slides"
-import type { TemplateAlbumSlot, TemplateAlbumSlotGroup, TemplateSettingField } from "@/lib/studio/templates/types"
+import type {
+  CoverColorSuggestionSettings,
+  TemplateAlbumSlot,
+  TemplateAlbumSlotGroup,
+  TemplateSettingField,
+} from "@/lib/studio/templates/types"
 import { SURPRISE_IDENTITY_KEY, VISUAL_IDENTITIES } from "@/lib/studio/visual-identities"
 import { PresetSwatches } from "@/components/studio/post-preset-dialog"
 import type { PostPresetSummary } from "@/lib/studio/post-presets"
@@ -74,6 +80,25 @@ function groupSlotsIntoSections(albumSlots: TemplateAlbumSlot[]): AlbumSlotSecti
   return sections
 }
 
+type SuggestionNotice = { slotKey: string; isError: boolean; text: string }
+
+function describeSuggestion(result: Extract<ColorMeSuggestionActionResult, { success: true }>, expectedAlbumCount: number): string {
+  const foundCount = result.suggestedAlbumIds.length
+  const countText =
+    foundCount === 0
+      ? "Não achei outras capas dessa cor."
+      : foundCount < expectedAlbumCount
+        ? `Achei só ${foundCount} ${foundCount === 1 ? "capa" : "capas"} dessa cor. Complete o resto à mão.`
+        : `${foundCount} discos sugeridos a partir da capa. Revise e troque o que quiser.`
+  const sourceText =
+    result.geminiStatus === "used"
+      ? ""
+      : result.geminiStatus === "not-configured"
+        ? " As sugestões vieram só da biblioteca: o Gemini ainda não está configurado."
+        : " O Gemini não respondeu, então as sugestões vieram só da biblioteca."
+  return countText + sourceText
+}
+
 function matchesAlbumFilter(album: CreatePostAlbumOption, filterText: string): boolean {
   const normalizedFilter = filterText.trim().toLowerCase()
   if (!normalizedFilter) return true
@@ -96,6 +121,35 @@ export function CreatePostForm({ template, albums, formatPreview, defaultBackgro
   const [settingValues, setSettingValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(template.settingFields.map((field) => [field.key, field.defaultValue ?? ""]))
   )
+  const [isSuggestingAlbums, startSuggestingAlbums] = useTransition()
+  const [suggestionNotice, setSuggestionNotice] = useState<SuggestionNotice | null>(null)
+
+  function completeSlotWithSameColor(slot: TemplateAlbumSlot, suggestionSettings: CoverColorSuggestionSettings) {
+    const seedAlbumId = selectedAlbumIdsBySlot[slot.key]?.[0]
+    if (!seedAlbumId) return
+    const albumCount = Math.min(slot.maxAlbums, suggestionSettings.albumCount)
+    const paletteDefaultHex = template.settingFields.find((field) => field.key === suggestionSettings.paletteSettingKey)?.defaultValue
+    const currentPaletteHex = settingValues[suggestionSettings.paletteSettingKey] ?? ""
+    const chosenPaletteHex = currentPaletteHex && currentPaletteHex.toLowerCase() !== paletteDefaultHex?.toLowerCase() ? currentPaletteHex : null
+    setSuggestionNotice(null)
+    startSuggestingAlbums(async () => {
+      const result = await suggestColorMeAlbumsAction(seedAlbumId, albumCount - 1, chosenPaletteHex)
+      if (!result.success) {
+        setSuggestionNotice({ slotKey: slot.key, isError: true, text: result.error })
+        return
+      }
+      setSelectedAlbumIdsBySlot((currentSelection) => ({
+        ...currentSelection,
+        [slot.key]: [seedAlbumId, ...result.suggestedAlbumIds].slice(0, slot.maxAlbums),
+      }))
+      setSettingValues((currentValues) => ({
+        ...currentValues,
+        [suggestionSettings.paletteSettingKey]: result.paletteHex,
+        ...(result.colorNames ? { [suggestionSettings.colorNameSettingKey]: result.colorNames[language] } : {}),
+      }))
+      setSuggestionNotice({ slotKey: slot.key, isError: false, text: describeSuggestion(result, albumCount - 1) })
+    })
+  }
 
   function toggleAlbumInSlot(slot: TemplateAlbumSlot, albumId: string, isChecked: boolean) {
     setSelectedAlbumIdsBySlot((currentSelection) => {
@@ -134,8 +188,31 @@ export function CreatePostForm({ template, albums, formatPreview, defaultBackgro
   }
 
   function renderSlotPicker(slot: TemplateAlbumSlot, isCompact: boolean) {
+    const suggestionSettings = slot.suggestsAlbumsByCoverColor
+    const hasSeedAlbum = (selectedAlbumIdsBySlot[slot.key]?.length ?? 0) > 0
+    const slotNotice = suggestionNotice?.slotKey === slot.key ? suggestionNotice : null
     return (
       <AlbumSlotPicker
+        suggestionControls={
+          suggestionSettings ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={!hasSeedAlbum || isSuggestingAlbums}
+                aria-busy={isSuggestingAlbums}
+                onClick={() => completeSlotWithSameColor(slot, suggestionSettings)}
+              >
+                <SparklesIcon data-icon="inline-start" className={cn(isSuggestingAlbums && "motion-safe:animate-pulse")} />
+                {isSuggestingAlbums ? "Procurando capas, pode levar meio minuto…" : "Completar com a mesma cor"}
+              </Button>
+              <p role="status" className={cn("text-sm", slotNotice?.isError ? "text-destructive" : "text-muted-foreground")}>
+                {slotNotice?.text ?? (hasSeedAlbum ? "Usa o primeiro disco marcado e a cor da capa dele. Se a cor sair errada, ajuste a cor da paleta e peça de novo." : "Marque o primeiro disco para liberar a sugestão.")}
+              </p>
+            </div>
+          ) : null
+        }
         key={slot.key}
         slot={slot}
         albums={albums}
@@ -399,6 +476,7 @@ type AlbumSlotPickerProps = {
   disabledAlbumIds: Set<string>
   sortByColorHex: string | undefined
   onToggleAlbum: (albumId: string, isChecked: boolean) => void
+  suggestionControls: ReactNode
 }
 
 function AlbumSlotPicker({
@@ -409,6 +487,7 @@ function AlbumSlotPicker({
   disabledAlbumIds,
   sortByColorHex,
   onToggleAlbum,
+  suggestionControls,
 }: AlbumSlotPickerProps) {
   const [filterText, setFilterText] = useState("")
   const isSortingByColor = Boolean(sortByColorHex && /^#[0-9a-fA-F]{6}$/.test(sortByColorHex))
@@ -449,6 +528,8 @@ function AlbumSlotPicker({
           />
         </div>
       </div>
+
+      {suggestionControls}
 
       {selectedAlbumIds.map((albumId) => (
         <input key={albumId} type="hidden" name={`slot:${slot.key}`} value={albumId} />

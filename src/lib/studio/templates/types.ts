@@ -29,6 +29,15 @@ export type TemplateAlbumSlot = {
   sortByColorSetting?: string
   isOrdered?: boolean
   group?: TemplateAlbumSlotGroup
+  suggestsAlbumsByCoverColor?: CoverColorSuggestionSettings
+}
+
+// The admin picks one record and the studio fills the slot with others whose
+// covers share its color, filling in the palette settings too.
+export type CoverColorSuggestionSettings = {
+  paletteSettingKey: string
+  colorNameSettingKey: string
+  albumCount: number
 }
 
 // Slots that share a group are picked side by side. A group whose slots are
