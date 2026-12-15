@@ -1,12 +1,12 @@
 import "server-only"
-import { and, desc, eq, isNotNull, ne } from "drizzle-orm"
+import { and, eq } from "drizzle-orm"
 import { z } from "zod"
 import { db } from "@/lib/db"
 import { studioAlbums } from "@/lib/db/schema"
 import { generateGeminiJson, isGeminiConfigured, type GeminiResponseSchema } from "@/lib/gemini"
 import { fetchCoverBytes } from "@/lib/studio/cover-color"
 import { readCoverColors } from "@/lib/studio/cover-color-reader"
-import { hueGap, measureCoverPaletteShare, readCoverMainColor } from "@/lib/studio/cover-color-share"
+import { measureCoverPaletteShare, readCoverMainColor } from "@/lib/studio/cover-color-share"
 import { spotifyMusicProvider } from "@/lib/studio/music-providers/spotify-provider"
 import type { ExternalAlbumResult } from "@/lib/studio/music-providers/types"
 import { hexToHsl } from "@/lib/studio/slides"
@@ -15,14 +15,10 @@ import { hexToHsl } from "@/lib/studio/slides"
 // palette's color family (channel ORANGE ≈ 0.98, Malibu ≈ 0.35, a cover with
 // only an orange detail ≈ 0.15).
 const MIN_PALETTE_SHARE = 0.3
-const LIBRARY_ALBUMS_TO_SCAN = 400
-const MAX_LIBRARY_CANDIDATES = 24
-const LIBRARY_PREFILTER_HUE_GAP_DEGREES = 40
-const LIBRARY_PREFILTER_MIN_SATURATION = 0.25
 const GEMINI_SUGGESTION_COUNT = 20
 // Gemini picks covers loosely (often only a quarter of its ideas really are
-// the color), so when too few pass, it gets a second try with the misses.
-const GEMINI_ROUNDS = 2
+// the color), so when too few pass, it gets another try with the misses.
+const GEMINI_ROUNDS = 3
 const PARALLEL_LOOKUPS = 3
 const SPOTIFY_LOOKUP_ATTEMPTS = 2
 const SPOTIFY_RETRY_DELAY_MS = 800
@@ -31,17 +27,17 @@ export class ColorMeSuggestionError extends Error {}
 
 export type ColorMeSuggestion = {
   paletteHex: string
-  colorNames: { pt: string; en: string } | null
+  colorNames: { pt: string; en: string }
   suggestedAlbumIds: string[]
-  geminiStatus: "used" | "not-configured" | "failed"
 }
 
 type SeedAlbum = { id: string; title: string; artistNames: string[]; coverImageUrl: string | null }
 
-type PaletteCandidate = { paletteShare: number; artistKey: string } & (
-  | { origin: "library"; albumId: string }
-  | { origin: "spotify"; album: ExternalAlbumResult; coverBytes: Buffer }
-)
+type PaletteCandidate = { paletteShare: number; artistKey: string; album: ExternalAlbumResult; coverBytes: Buffer }
+
+// Albums already in the library are never suggested: the point is to bring
+// new covers in. They are recognized by Spotify id or by artist and title.
+type LibraryAlbumKeys = { spotifyIds: Set<string>; artistAndTitleKeys: Set<string> }
 
 const geminiAnswerSchema = z.object({
   colorNamePortuguese: z.string().trim().min(1).max(40),
@@ -112,46 +108,30 @@ async function mapWithConcurrency<Item, Result>(
   return results
 }
 
-function hasColorNearPalette(colorHex: string | null, paletteHue: number): boolean {
-  if (!colorHex) return false
-  const color = hexToHsl(colorHex)
-  return color.saturation >= LIBRARY_PREFILTER_MIN_SATURATION && hueGap(color.hue, paletteHue) <= LIBRARY_PREFILTER_HUE_GAP_DEGREES
+function artistAndTitleKey(artistName: string, albumTitle: string): string {
+  return `${normalizeForMatching(artistName)}|${normalizeForMatching(removeReleaseEditionSuffix(albumTitle))}`
 }
 
-// The saved colors are only a quick filter; the real check downloads each
-// cover and measures how much of it is in the palette.
-async function findLibraryCandidates(seedAlbumId: string, paletteHue: number): Promise<{ candidates: PaletteCandidate[]; spotifyIds: Set<string> }> {
+async function readLibraryAlbumKeys(): Promise<LibraryAlbumKeys> {
   const libraryAlbums = await db
     .select({
-      id: studioAlbums.id,
+      title: studioAlbums.title,
       artistNames: studioAlbums.artistNames,
-      coverImageUrl: studioAlbums.coverImageUrl,
-      dominantColorHex: studioAlbums.dominantColorHex,
-      vibrantColorHex: studioAlbums.vibrantColorHex,
       externalSource: studioAlbums.externalSource,
       externalId: studioAlbums.externalId,
     })
     .from(studioAlbums)
-    .where(and(ne(studioAlbums.id, seedAlbumId), isNotNull(studioAlbums.coverImageUrl)))
-    .orderBy(desc(studioAlbums.createdAt))
-    .limit(LIBRARY_ALBUMS_TO_SCAN)
+  return {
+    spotifyIds: new Set(libraryAlbums.flatMap((album) => (album.externalSource === "spotify" && album.externalId ? [album.externalId] : []))),
+    artistAndTitleKeys: new Set(libraryAlbums.map((album) => artistAndTitleKey(album.artistNames[0] ?? "", album.title))),
+  }
+}
 
-  const spotifyIds = new Set(libraryAlbums.flatMap((album) => (album.externalSource === "spotify" && album.externalId ? [album.externalId] : [])))
-  const likelyAlbums = libraryAlbums
-    .filter((album) => hasColorNearPalette(album.dominantColorHex, paletteHue) || hasColorNearPalette(album.vibrantColorHex, paletteHue))
-    .slice(0, MAX_LIBRARY_CANDIDATES)
-
-  const measuredAlbums = await mapWithConcurrency(likelyAlbums, PARALLEL_LOOKUPS, async (album): Promise<PaletteCandidate | null> => {
-    const coverBytes = await fetchCoverBytes(album.coverImageUrl)
-    if (!coverBytes) return null
-    return {
-      origin: "library",
-      albumId: album.id,
-      artistKey: normalizeForMatching(album.artistNames[0] ?? ""),
-      paletteShare: await measureCoverPaletteShare(coverBytes, paletteHue),
-    }
-  })
-  return { candidates: measuredAlbums.filter((candidate) => candidate !== null), spotifyIds }
+function isInLibrary(album: ExternalAlbumResult, libraryAlbumKeys: LibraryAlbumKeys): boolean {
+  return (
+    libraryAlbumKeys.spotifyIds.has(album.externalId) ||
+    libraryAlbumKeys.artistAndTitleKeys.has(artistAndTitleKey(album.artistNames[0] ?? "", album.title))
+  )
 }
 
 async function askGeminiForAlbums(
@@ -219,15 +199,14 @@ async function findOnSpotify(suggestion: GeminiAlbumSuggestion): Promise<Externa
 async function findGeminiCandidates(
   suggestions: GeminiAlbumSuggestion[],
   paletteHue: number,
-  spotifyIdsInLibrary: Set<string>
+  albumsToSkip: LibraryAlbumKeys
 ): Promise<PaletteCandidate[]> {
   const measuredAlbums = await mapWithConcurrency(suggestions, PARALLEL_LOOKUPS, async (suggestion): Promise<PaletteCandidate | null> => {
     const album = await findOnSpotify(suggestion)
-    if (!album || spotifyIdsInLibrary.has(album.externalId)) return null
+    if (!album || isInLibrary(album, albumsToSkip)) return null
     const coverBytes = await fetchCoverBytes(album.coverImageUrl)
     if (!coverBytes) return null
     return {
-      origin: "spotify",
       album,
       coverBytes,
       artistKey: normalizeForMatching(album.artistNames[0] ?? ""),
@@ -277,10 +256,10 @@ async function saveSpotifyAlbum(album: ExternalAlbumResult, coverBytes: Buffer):
   return existingAlbum.id
 }
 
-// From one record the admin picked, finds others whose covers share its
-// color: albums already in the library plus Gemini's ideas, every one checked
-// on Spotify and by measuring its real cover. Chosen Spotify albums are saved
-// to the library, so they can be used in the post. The palette comes from
+// From one record the admin picked, finds new records whose covers share
+// its color: Gemini suggests them, each is checked on Spotify and by
+// measuring its real cover, and none may already be in the library. The
+// chosen ones are saved to the library, so they can be used in the post. The palette comes from
 // the seed cover, unless the admin already picked a color: a cover can be
 // mostly skin or sky while the admin wants its other color.
 export async function suggestColorMeAlbums(
@@ -304,39 +283,38 @@ export async function suggestColorMeAlbums(
     throw new ColorMeSuggestionError("A capa desse disco não tem uma cor que domine a imagem. Escolha a cor da paleta à mão ou comece por uma capa mais colorida.")
   }
 
+  if (!isGeminiConfigured()) {
+    throw new ColorMeSuggestionError("A busca de discos novos precisa do Gemini, que ainda não está configurado no servidor (GEMINI_API_KEY).")
+  }
+
   const askGemini = (albumsAlreadyTried: GeminiAlbumSuggestion[]): Promise<GeminiAnswer | null> =>
-    isGeminiConfigured()
-      ? askGeminiForAlbums(seedAlbum, seedCoverBytes, paletteColor.hex, albumsAlreadyTried).catch((error: unknown) => {
-          console.error("Gemini album suggestion failed", error)
-          return null
-        })
-      : Promise.resolve(null)
-  const [library, geminiAnswer] = await Promise.all([findLibraryCandidates(seedAlbum.id, paletteColor.hue), askGemini([])])
+    askGeminiForAlbums(seedAlbum, seedCoverBytes, paletteColor.hex, albumsAlreadyTried).catch((error: unknown) => {
+      console.error("Gemini album suggestion failed", error)
+      return null
+    })
+  const [albumsToSkip, firstAnswer] = await Promise.all([readLibraryAlbumKeys(), askGemini([])])
+  if (!firstAnswer) throw new ColorMeSuggestionError("O Gemini não respondeu agora. Tente de novo em instantes.")
 
   const seedArtistKeys = new Set(seedAlbum.artistNames.map(normalizeForMatching))
-  const geminiCandidates: PaletteCandidate[] = []
+  const candidates: PaletteCandidate[] = []
   const albumsAlreadyTried: GeminiAlbumSuggestion[] = []
-  const knownSpotifyIds = new Set(library.spotifyIds)
-  let roundAnswer = geminiAnswer
+  let roundAnswer: GeminiAnswer | null = firstAnswer
   for (let round = 1; roundAnswer; round += 1) {
     albumsAlreadyTried.push(...roundAnswer.albums)
-    const roundCandidates = await findGeminiCandidates(roundAnswer.albums, paletteColor.hue, knownSpotifyIds)
-    for (const candidate of roundCandidates) if (candidate.origin === "spotify") knownSpotifyIds.add(candidate.album.externalId)
-    geminiCandidates.push(...roundCandidates)
-    const hasEnoughAlbums = pickBestCandidates([...library.candidates, ...geminiCandidates], seedArtistKeys, albumsToSuggest).length >= albumsToSuggest
+    const roundCandidates = await findGeminiCandidates(roundAnswer.albums, paletteColor.hue, albumsToSkip)
+    for (const candidate of roundCandidates) albumsToSkip.spotifyIds.add(candidate.album.externalId)
+    candidates.push(...roundCandidates)
+    const hasEnoughAlbums = pickBestCandidates(candidates, seedArtistKeys, albumsToSuggest).length >= albumsToSuggest
     if (hasEnoughAlbums || round >= GEMINI_ROUNDS) break
     roundAnswer = await askGemini(albumsAlreadyTried)
   }
 
-  const pickedCandidates = pickBestCandidates([...library.candidates, ...geminiCandidates], seedArtistKeys, albumsToSuggest)
-  const suggestedAlbumIds = await Promise.all(
-    pickedCandidates.map((candidate) => (candidate.origin === "library" ? candidate.albumId : saveSpotifyAlbum(candidate.album, candidate.coverBytes)))
-  )
+  const pickedCandidates = pickBestCandidates(candidates, seedArtistKeys, albumsToSuggest)
+  const suggestedAlbumIds = await Promise.all(pickedCandidates.map((candidate) => saveSpotifyAlbum(candidate.album, candidate.coverBytes)))
 
   return {
     paletteHex: paletteColor.hex,
-    colorNames: geminiAnswer ? { pt: geminiAnswer.colorNamePortuguese.toLowerCase(), en: geminiAnswer.colorNameEnglish.toLowerCase() } : null,
+    colorNames: { pt: firstAnswer.colorNamePortuguese.toLowerCase(), en: firstAnswer.colorNameEnglish.toLowerCase() },
     suggestedAlbumIds,
-    geminiStatus: !isGeminiConfigured() ? "not-configured" : geminiAnswer ? "used" : "failed",
   }
 }

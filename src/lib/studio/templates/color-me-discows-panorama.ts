@@ -84,7 +84,7 @@ export const colorMeDiscowsPanoramaTemplate: StudioTemplate = {
     {
       key: "albums",
       label: "Discos da paleta",
-      description: `De ${MIN_ALBUMS} a ${MAX_ALBUMS} discos com capas dessa cor. Marque um e use "Completar com a mesma cor" para o studio sugerir o resto. Entram em ordem da capa mais clara para a mais escura.`,
+      description: `De ${MIN_ALBUMS} a ${MAX_ALBUMS} discos com capas dessa cor. Marque um e use "Completar com a mesma cor" para o studio buscar discos novos, fora da biblioteca. Entram em ordem da capa mais clara para a mais escura.`,
       minAlbums: MIN_ALBUMS,
       maxAlbums: MAX_ALBUMS,
       sortByColorSetting: "colorHex",
