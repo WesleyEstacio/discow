@@ -20,6 +20,10 @@ type CreateFromTemplatePageProps = {
 
 const PREVIEW_SLIDES_IN_SUMMARY = 3
 
+// Suggesting albums by cover color asks Gemini and Spotify and can take
+// close to a minute.
+export const maxDuration = 60
+
 export default async function CreateFromTemplatePage({ params }: CreateFromTemplatePageProps) {
   await requireStudioAdmin()
   const { templateKey } = await params

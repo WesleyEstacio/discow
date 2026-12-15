@@ -15,10 +15,19 @@ import { hexToHsl } from "@/lib/studio/slides"
 // palette's color family (channel ORANGE ≈ 0.98, Malibu ≈ 0.35, a cover with
 // only an orange detail ≈ 0.15).
 const MIN_PALETTE_SHARE = 0.3
+// The first record is the admin's own pick, so its color only has to stand
+// out (the banana on The Velvet Underground & Nico ≈ 0.16). Below this the
+// cover is black, white or gray and has no color to follow.
+const MIN_SEED_COLOR_SHARE = 0.05
 const GEMINI_SUGGESTION_COUNT = 20
 // Gemini picks covers loosely (often only a quarter of its ideas really are
 // the color), so when too few pass, it gets another try with the misses.
 const GEMINI_ROUNDS = 3
+// The whole search must fit in the page's 60 s limit: Gemini gets up to 42 s
+// in all, a new round only starts in its first 25 s, and the rest is left
+// for Spotify, measuring covers and saving.
+const GEMINI_TIME_LIMIT_MS = 42_000
+const NEW_ROUND_TIME_LIMIT_MS = 25_000
 const PARALLEL_LOOKUPS = 3
 const SPOTIFY_LOOKUP_ATTEMPTS = 2
 const SPOTIFY_RETRY_DELAY_MS = 800
@@ -138,7 +147,8 @@ async function askGeminiForAlbums(
   seedAlbum: SeedAlbum,
   seedCoverBytes: Buffer,
   paletteHex: string,
-  albumsAlreadyTried: GeminiAlbumSuggestion[]
+  albumsAlreadyTried: GeminiAlbumSuggestion[],
+  giveUpSignal: AbortSignal
 ): Promise<GeminiAnswer> {
   const prompt = [
     `Você é curador de um perfil de Instagram sobre discos. O post "Color Me Discows" mostra álbuns cujas capas são da mesma cor.`,
@@ -158,6 +168,7 @@ async function askGeminiForAlbums(
     parts: [{ inlineData: { mimeType: "image/jpeg", data: seedCoverBytes.toString("base64") } }, { text: prompt }],
     responseSchema: GEMINI_ANSWER_SHAPE,
     outputSchema: geminiAnswerSchema,
+    giveUpSignal,
   })
 }
 
@@ -279,19 +290,23 @@ export async function suggestColorMeAlbums(
   const paletteColor = chosenPaletteHex
     ? { hue: hexToHsl(chosenPaletteHex).hue, hex: chosenPaletteHex }
     : await readCoverMainColor(seedCoverBytes)
-  if (!paletteColor || ("shareOfCover" in paletteColor && paletteColor.shareOfCover < MIN_PALETTE_SHARE)) {
-    throw new ColorMeSuggestionError("A capa desse disco não tem uma cor que domine a imagem. Escolha a cor da paleta à mão ou comece por uma capa mais colorida.")
+  if (!paletteColor || ("shareOfCover" in paletteColor && paletteColor.shareOfCover < MIN_SEED_COLOR_SHARE)) {
+    throw new ColorMeSuggestionError(
+      "A capa desse disco é quase toda preta, branca ou cinza, então não dá para tirar a cor dela. Escolha a cor da paleta no campo de cor e peça de novo."
+    )
   }
 
   if (!isGeminiConfigured()) {
     throw new ColorMeSuggestionError("A busca de discos novos precisa do Gemini, que ainda não está configurado no servidor (GEMINI_API_KEY).")
   }
 
+  const geminiGiveUpSignal = AbortSignal.timeout(GEMINI_TIME_LIMIT_MS)
   const askGemini = (albumsAlreadyTried: GeminiAlbumSuggestion[]): Promise<GeminiAnswer | null> =>
-    askGeminiForAlbums(seedAlbum, seedCoverBytes, paletteColor.hex, albumsAlreadyTried).catch((error: unknown) => {
+    askGeminiForAlbums(seedAlbum, seedCoverBytes, paletteColor.hex, albumsAlreadyTried, geminiGiveUpSignal).catch((error: unknown) => {
       console.error("Gemini album suggestion failed", error)
       return null
     })
+  const searchStartedAt = Date.now()
   const [albumsToSkip, firstAnswer] = await Promise.all([readLibraryAlbumKeys(), askGemini([])])
   if (!firstAnswer) throw new ColorMeSuggestionError("O Gemini não respondeu agora. Tente de novo em instantes.")
 
@@ -305,7 +320,8 @@ export async function suggestColorMeAlbums(
     for (const candidate of roundCandidates) albumsToSkip.spotifyIds.add(candidate.album.externalId)
     candidates.push(...roundCandidates)
     const hasEnoughAlbums = pickBestCandidates(candidates, seedArtistKeys, albumsToSuggest).length >= albumsToSuggest
-    if (hasEnoughAlbums || round >= GEMINI_ROUNDS) break
+    const hasTimeForAnotherRound = Date.now() - searchStartedAt < NEW_ROUND_TIME_LIMIT_MS
+    if (hasEnoughAlbums || round >= GEMINI_ROUNDS || !hasTimeForAnotherRound) break
     roundAnswer = await askGemini(albumsAlreadyTried)
   }
 
